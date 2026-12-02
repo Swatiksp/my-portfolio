@@ -574,7 +574,7 @@ export function PrismCaseStudy() {
         </Focus>
 
         {/* ── Ideas we developed ── */}
-        <Focus index={3} className="flex flex-col items-center w-full text-center" style={{ gap: 20 }}>
+        <Focus index={3} className="flex flex-col items-center w-full text-center mleft mleft-deep" style={{ gap: 20 }}>
           <H1>Ideas we developed</H1>
           <p className="m-0" style={{ fontFamily: SANS, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 28px)", color: C.ink, maxWidth: 720 }}>
             <B>
@@ -588,7 +588,7 @@ export function PrismCaseStudy() {
 
         {/* ── How the canvas works ── */}
         <Focus index={4} className="flex flex-col items-center w-full" style={{ gap: 20 }}>
-          <div className="flex flex-col items-center text-center" style={{ gap: 20 }}>
+          <div className="flex flex-col items-center text-center mleft" style={{ gap: 20 }}>
             <H1 style={{ lineHeight: "var(--lh-h1, 34px)" }}>How the canvas works</H1>
             <p className="m-0" style={{ ...T.body, lineHeight: "var(--lh-body, 28px)", maxWidth: 570 }}>
               <LensDrift text="Workflow sorting, alerts when a change hits another tier, multi-tier analysis, and a mind map of sources, policies, and annotations." />
@@ -598,7 +598,7 @@ export function PrismCaseStudy() {
         </Focus>
 
         {/* ── Outcomes ── */}
-        <Focus as="section" index={5} className="flex flex-col items-center w-full" style={{ gap: 40 }}>
+        <Focus as="section" index={5} className="flex flex-col items-center w-full mleft mleft-deep" style={{ gap: 40 }}>
           <div className="flex flex-col items-center text-center" style={{ gap: 20, maxWidth: 572 }}>
             <H1>See it in use</H1>
             <P>Walkthroughs of the revised interface after the final critique.</P>
@@ -607,7 +607,7 @@ export function PrismCaseStudy() {
         </Focus>
 
         {/* ── What I learned ── */}
-        <Focus as="section" index={6} className="flex flex-col items-center w-full text-center" style={{ gap: 20 }}>
+        <Focus as="section" index={6} className="flex flex-col items-center w-full text-center mleft" style={{ gap: 20 }}>
           <H1>What I learned</H1>
           <P style={{ lineHeight: "var(--lh-body, 28px)", maxWidth: 570 }}>
             Make the better choice the easier one. The job was not more AI. It was keeping source, policy, and edit in one place so
@@ -618,7 +618,7 @@ export function PrismCaseStudy() {
         </div>
 
         {/* ── Research divider ── */}
-        <Focus as="section" index={7} className="flex flex-col items-center w-full text-center" style={{ gap: 20 }}>
+        <Focus as="section" index={7} className="flex flex-col items-center w-full text-center mleft" style={{ gap: 20 }}>
           <p className="m-0" style={T.eyebrow}>
             <LensDrift text="Optional reading" />
           </p>
@@ -630,7 +630,7 @@ export function PrismCaseStudy() {
 
         {/* ── What we learned ── */}
         <section className="case-gap flex flex-col w-full" style={{ gap: 200 }}>
-          <Focus index={8} className="flex flex-col items-center w-full text-center" style={{ gap: 40 }}>
+          <Focus index={8} className="flex flex-col items-center w-full text-center mleft" style={{ gap: 40 }}>
             <H1>Here’s a little more about Marcus</H1>
             <div className="w-full text-left">
               <MarcusPersonaCard />
@@ -678,26 +678,7 @@ export function PrismCaseStudy() {
 
           <Focus index={11} className="flex flex-col gap-[20px] w-full">
             <H1>Five pains we designed against</H1>
-            <p className="m-0" style={{ ...T.muted, fontSize: "var(--fs-sec, 16px)", lineHeight: "var(--lh-sec, 24px)" }}>{isMobile ? "Scroll to move through each pain point and its excerpts from the interviews." : "Hover over each item to see excerpts from the interviews for that area."}</p>
-            {isMobile ? (
-              <div className="flex flex-col w-full" style={{ gap: 28 }}>
-                {PAIN_POINTS.map((pp, i) => (
-                  <div key={pp.title} className="relative flex flex-col" style={{ paddingLeft: 16, gap: 10 }}>
-                    <span aria-hidden className="absolute" style={{ left: 0, top: 4, bottom: 0, width: 4, borderRadius: 10, background: C.bar }} />
-                    {/* the title stays pinned under the nav while its excerpts scroll past, then the next pain point takes over */}
-                    <div
-                      className="pain-sticky flex gap-[10px] items-start"
-                      style={{ position: "sticky", top: NAV_H, zIndex: 2, padding: "8px 0" }}
-                    >
-                      <span style={{ ...T.painIndex, fontSize: "var(--fs-lead)", lineHeight: "var(--lh-lead)" }}>[{i + 1}]</span>
-                      <span style={{ ...T.painTitle, fontSize: "var(--fs-lead)", lineHeight: "var(--lh-lead)", fontWeight: 700 }}>{pp.title}</span>
-                    </div>
-                    <P>{pp.desc}</P>
-                    <EvidencePanel painPoint={pp} compact />
-                  </div>
-                ))}
-              </div>
-            ) : (
+            <p className="m-0" style={{ ...T.muted, fontSize: "var(--fs-sec, 16px)", lineHeight: "var(--lh-sec, 24px)" }}>{isMobile ? "Tap" : "Hover over"} each item to see excerpts from the interviews for that area.</p>
             <div className="case-stack grid grid-cols-[minmax(0,630fr)_minmax(0,650fr)] gap-x-[40px] w-full items-start" style={{ marginTop: 0 }}>
               {!isMobile && <EvidencePanel painPoint={PAIN_POINTS[activePain]} />}
               <div ref={painListRef} className={isMobile ? "relative flex flex-col gap-[20px]" : "relative flex flex-col gap-[24px]"} style={{ paddingLeft: isMobile ? 16 : 20, paddingTop: 0 }}>
@@ -753,7 +734,6 @@ export function PrismCaseStudy() {
                 })}
               </div>
             </div>
-            )}
           </Focus>
         </section>
 

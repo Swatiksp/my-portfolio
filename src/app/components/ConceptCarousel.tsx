@@ -91,8 +91,8 @@ function geometry(containerW: number | null) {
     w,
     h,
     stepX: w / 2 + gap + (w * SIDE_SCALE) / 2, // distance between slide centres
-    captionH: phone ? 84 : 42,
-    height: phone ? SLIDE_TOP + h + 14 + 84 + 10 + 14 + 12 : 448,
+    captionH: phone ? 68 : 42,
+    height: phone ? SLIDE_TOP + h + 14 + 68 + 10 + 14 + 12 : 448,
   };
 }
 type Geo = ReturnType<typeof geometry>;
@@ -158,10 +158,12 @@ function VersionStage({ slides, onComplete, geo }: { slides: readonly Slide[]; o
                 height: geo.h,
                 zIndex: isActive ? 2 : 1,
                 cursor: isActive ? "default" : "pointer",
-                borderRadius: 12,
+                borderRadius: geo.phone ? 2 : 12,
                 overflow: "hidden",
                 background: "#fff",
-                boxShadow: "0 2px 7px rgba(0,0,0,0.1), 0 18px 36px -8px rgba(89,51,13,0.22)",
+                boxShadow: geo.phone
+                  ? "0 1px 3px rgba(0,0,0,0.08), 0 6px 16px -6px rgba(0,0,0,0.14)"
+                  : "0 2px 7px rgba(0,0,0,0.1), 0 18px 36px -8px rgba(89,51,13,0.22)",
               }}
               initial={false}
               animate={animate}
@@ -197,9 +199,13 @@ function VersionStage({ slides, onComplete, geo }: { slides: readonly Slide[]; o
         <div aria-live={reduceMotion ? "polite" : "off"} style={{ minHeight: geo.captionH, textAlign: "center" }}>
           <p
             className="m-0"
-            style={{ fontFamily: SANS, fontWeight: 600, fontSize: "var(--fs-label, 12px)", lineHeight: "var(--lh-label, 16px)", letterSpacing: "1.1px", textTransform: "uppercase", color: FOREST }}
+            style={
+              geo.phone
+                ? { fontFamily: SANS, fontWeight: 600, fontSize: "var(--fs-sec, 13px)", lineHeight: "var(--lh-sec, 20px)", color: FOREST }
+                : { fontFamily: SANS, fontWeight: 600, fontSize: "var(--fs-label, 12px)", lineHeight: "var(--lh-label, 16px)", letterSpacing: "1.1px", textTransform: "uppercase", color: FOREST }
+            }
           >
-            Step {active + 1} of {slides.length} · Lo-fi wireframe
+            {geo.phone ? "Lo-fi wireframe" : `Step ${active + 1} of ${slides.length} · Lo-fi wireframe`}
           </p>
           <p className="m-0" style={{ fontFamily: SANS, fontWeight: 500, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 26px)", color: INK }}>
             {slides[active].title}

@@ -187,14 +187,14 @@ function geometry(containerW: number | null) {
   const phone = containerW !== null;
   const baseH = phone ? Math.round((containerW * 0.8) / (1800 / 1101)) : 360; // stage height of the spotlighted frame
   const stageTop = phone ? 56 : 68;
-  const captionH = phone ? 78 : 44;
+  const captionH = phone ? 52 : 44;
   return {
     phone,
     baseH,
     stageTop,
     gap: phone ? 14 : 28,
     captionH,
-    height: phone ? stageTop + baseH + 14 + captionH + 14 + 54 + 14 : 604,
+    height: phone ? stageTop + baseH + 14 + captionH + 14 + 20 + 14 : 604,
     widthOf: (f: Flat) => baseH * f.aspect,
   };
 }
@@ -332,10 +332,10 @@ export function FinalFlowCarousel() {
                     color: CREAM,
                     fontFamily: SANS,
                     fontWeight: 600,
-                    fontSize: 10.5,
-                    lineHeight: "14px",
-                    letterSpacing: "1px",
-                    textTransform: "uppercase",
+                    fontSize: geo.phone ? 12 : 10.5,
+                    lineHeight: geo.phone ? "16px" : "14px",
+                    letterSpacing: geo.phone ? 0 : "1px",
+                    textTransform: geo.phone ? "none" : "uppercase",
                     padding: "3px 9px",
                     borderRadius: 999,
                   }}
@@ -382,11 +382,14 @@ export function FinalFlowCarousel() {
                 zIndex: isActive ? 2 : 1,
                 pointerEvents: near ? "auto" : "none",
                 cursor: near && !isActive ? "pointer" : "default",
-                borderRadius: 12,
+                borderRadius: geo.phone ? 2 : 12,
                 overflow: "hidden",
                 background: "#fff",
-                boxShadow:
-                  isActive && f.section.final
+                boxShadow: geo.phone
+                  ? isActive && f.section.final
+                    ? `0 0 0 2px ${FOREST}, 0 6px 16px -6px rgba(0,0,0,0.14)`
+                    : "0 1px 3px rgba(0,0,0,0.08), 0 6px 16px -6px rgba(0,0,0,0.14)"
+                  : isActive && f.section.final
                     ? `0 0 0 3px ${FOREST}, 0 26px 50px -12px rgba(31,61,43,0.4)`
                     : "0 2px 7px rgba(0,0,0,0.1), 0 18px 36px -8px rgba(89,51,13,0.22)",
                 transition: "box-shadow 400ms ease",
@@ -396,7 +399,7 @@ export function FinalFlowCarousel() {
               transition={transition}
             >
               <img decoding="async" src={near ? f.screen.image : undefined} alt={isActive ? f.screen.alt : ""} draggable={false} className="block w-full h-full select-none" />
-              {isActive && f.section.final && (
+              {isActive && f.section.final && !geo.phone && (
                 <span
                   aria-hidden
                   className="absolute"
@@ -408,10 +411,11 @@ export function FinalFlowCarousel() {
                     color: CREAM,
                     fontFamily: SANS,
                     fontWeight: 600,
-                    fontSize: 10.5,
-                    lineHeight: "14px",
-                    letterSpacing: "1px",
-                    textTransform: "uppercase",
+                    fontSize: geo.phone ? 12 : 10.5,
+                    lineHeight: geo.phone ? "16px" : "14px",
+                    letterSpacing: geo.phone ? 0 : "1px",
+                    textTransform: geo.phone ? "none" : "uppercase",
+                    whiteSpace: "nowrap",
                     padding: "4px 10px",
                     borderRadius: 999,
                   }}
@@ -430,11 +434,14 @@ export function FinalFlowCarousel() {
         style={{ top: stageTop + baseH + 14, minHeight: geo.captionH, paddingInline: geo.phone ? 4 : 0 }}
         aria-live={reduceMotion ? "polite" : "off"}
       >
-        <p
-          className="m-0"
-          style={{ fontFamily: SANS, fontWeight: 600, fontSize: 11, lineHeight: "16px", letterSpacing: "1.1px", textTransform: "uppercase", color: FOREST }}
-        >
-          {cur.section.person} · Screen {cur.indexInSection + 1} of {cur.section.screens.length}        </p>
+        {!geo.phone && (
+          <p
+            className="m-0"
+            style={{ fontFamily: SANS, fontWeight: 600, fontSize: 11, lineHeight: "16px", letterSpacing: "1.1px", textTransform: "uppercase", color: FOREST }}
+          >
+            {cur.section.person} · Screen {cur.indexInSection + 1} of {cur.section.screens.length}
+          </p>
+        )}
         <p className="m-0" style={{ fontFamily: SANS, fontWeight: 500, fontSize: "var(--fs-lead, 18px)", lineHeight: "var(--lh-lead, 28px)", color: INK }}>
           {cur.screen.title}
         </p>
@@ -464,7 +471,7 @@ export function FinalFlowCarousel() {
                     className="border-0 bg-transparent p-0 cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 flex flex-col"
                     style={geo.phone ? { flex: "1 1 0", minWidth: 0, gap: 5, outlineColor: FOREST } : { width: w, gap: 5, outlineColor: FOREST }}
                   >
-                    <img decoding="async"
+                    {!geo.phone && <img decoding="async"
                       src={near ? sc.image : undefined}
                       alt=""
                       draggable={false}
@@ -473,7 +480,7 @@ export function FinalFlowCarousel() {
                         width: geo.phone ? "100%" : w,
                         height: geo.phone ? "auto" : s.thumbH,
                         aspectRatio: geo.phone ? `${ASPECTS[s.id][k]}` : undefined,
-                        borderRadius: 5,
+                        borderRadius: geo.phone ? 2 : 5,
                         objectFit: "cover",
                         opacity: isActive ? 1 : 0.6,
                         outline: isActive ? `2px solid ${FOREST}` : "1px solid var(--rule-14)",
@@ -481,8 +488,8 @@ export function FinalFlowCarousel() {
                         boxShadow: "0 1px 3px rgba(0,0,0,0.12)",
                         transition: "opacity 250ms ease",
                       }}
-                    />
-                    <span className="block w-full overflow-hidden" style={{ height: 3, borderRadius: 3, background: "var(--track)" }}>
+                    />}
+                    <span className="block w-full overflow-hidden" style={{ height: geo.phone ? 4 : 3, borderRadius: 3, background: "var(--track)", margin: geo.phone ? "8px 0" : 0 }}>
                       {idx < active && <span className="block w-full h-full" style={{ background: FOREST }} />}
                       {isActive && (
                         <span

@@ -53,13 +53,6 @@ html[data-theme="dark"] {
 }
 /* black line drawings on a transparent ground: white lines in dark mode */
 html[data-theme="dark"] .theme-lineart { filter: invert(1); }
-/* sticky title bars: a frosted page-coloured strip so excerpts scroll cleanly beneath them */
-.pain-sticky {
-  background: color-mix(in srgb, var(--page) 95%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-html[data-theme="dark"] .pain-sticky { background: rgba(0, 0, 0, 0.92); }
 html[data-theme="dark"],
 html[data-theme="dark"] body {
   background-color: #000000;
@@ -922,6 +915,11 @@ body {
   .exp-trim { aspect-ratio: var(--trim-ratio); border: 0 !important; border-radius: 0 !important; }
   .exp-trim > img { width: var(--trim-w) !important; max-width: none !important; margin-left: var(--trim-ml); margin-top: var(--trim-mt); }
   .exp-trim .exp-pill { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(255, 255, 255, 0.96) !important; border: 1px solid rgba(0, 0, 0, 0.12) !important; }
+  /* left-aligned blocks on a phone: .mleft aligns the block itself, .mleft-deep also its descendants */
+  .mleft { text-align: left !important; align-items: flex-start !important; }
+  .mleft-deep .text-center { text-align: left !important; }
+  .mleft-deep .items-center { align-items: flex-start !important; }
+  .mleft-deep .justify-center { justify-content: flex-start !important; }
   .sdd-stage { gap: 8px !important; }
   .sdd-ideas { gap: 14px !important; }
   .sdd-ideas > div { gap: 6px !important; }
