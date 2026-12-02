@@ -177,48 +177,51 @@ function PersonCard({
   role,
   note,
   highlight,
+  compact,
 }: {
   name: string;
   role: string;
   note: string;
   highlight?: boolean;
+  compact?: boolean;
 }) {
+  const small: CSSProperties = compact ? { fontSize: "var(--fs-body)", lineHeight: "var(--lh-body)" } : {};
   return (
     <div
       className="flex flex-col min-w-0"
       style={{
         flex: 1,
         gap: 4,
-        padding: "16px 20px",
+        padding: compact ? "12px 14px" : "16px 20px",
         borderRadius: 15,
         background: highlight ? PILL : "var(--cream)",
         color: highlight ? PILL_FG : INK,
         boxSizing: "border-box",
       }}
     >
-      <p style={personName}>{name}</p>
-      <p style={personRole}>{role}</p>
-      <p style={personNote}>{note}</p>
+      <p style={compact ? { ...personName, fontSize: "var(--fs-lead)", lineHeight: 1.2 } : personName}>{name}</p>
+      <p style={{ ...personRole, ...small }}>{role}</p>
+      <p style={{ ...personNote, ...small }}>{note}</p>
     </div>
   );
 }
 
-function FactColumn({ title, items }: { title: string; items: string[] }) {
+function FactColumn({ title, items, compact }: { title: string; items: string[]; compact?: boolean }) {
   return (
-    <div className="flex flex-col min-w-0" style={{ flex: 1, gap: 12 }}>
+    <div className="flex flex-col min-w-0" style={{ flex: 1, gap: compact ? 8 : 12 }}>
       <p style={label}>{title}</p>
       {items.map((item, i) => (
         <p
           key={item}
           className="m-0"
           style={{
-            fontFamily: MONO,
+            fontFamily: compact ? SANS : MONO,
             fontWeight: 400,
-            fontSize: "var(--fs-h3, 28px)",
-            lineHeight: 1.2,
-            letterSpacing: "0.28px",
+            fontSize: compact ? "var(--fs-body)" : "var(--fs-h3, 28px)",
+            lineHeight: compact ? "var(--lh-body)" : 1.2,
+            letterSpacing: compact ? 0 : "0.28px",
             color: INK,
-            padding: "16px 0",
+            padding: compact ? "10px 0" : "16px 0",
             borderTop: `1px solid ${LINE}`,
             borderBottom: i === items.length - 1 ? `1px solid ${LINE}` : "none",
           }}
@@ -424,83 +427,119 @@ function MeetMarcusScrub() {
 
 /** Full research persona board. */
 export function MarcusPersonaCard() {
-  return (
-    <div className="flex flex-col w-full items-start" style={{ gap: 64 }}>
-      <div className="flex w-full items-stretch" style={{ gap: 40, flexWrap: "wrap" }}>
-        <div className="flex items-start min-w-0 max-md:flex-col" style={{ gap: 40, flex: "1 0 720px", maxWidth: "100%" }}>
-          <div
-            className="relative shrink-0 overflow-hidden"
-            style={{ width: 340, maxWidth: "100%", aspectRatio: "340 / 521", borderRadius: 15, boxShadow: photoShadow }}
-          >
-            <img decoding="async" loading="lazy"
-              src={marcusPhoto}
-              alt="Marcus, intelligence analytic editor"
-              className="absolute inset-0 size-full"
-              style={{ objectFit: "cover", objectPosition: "center 18%" }}
-            />
-          </div>
-          <div className="flex flex-col min-w-0" style={{ gap: 10, maxWidth: 400 }}>
-            <p style={label}>User persona</p>
-            <div className="flex flex-col">
-              <p className="m-0" style={{ fontFamily: MONO, fontWeight: 700, fontSize: "var(--fs-display, 64px)", lineHeight: 1, color: FOREST }}>
-                Marcus
-              </p>
-              <p className="m-0" style={{ fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-lead, 20px)", lineHeight: "var(--lh-lead, 30px)", color: INK }}>
-                Intelligence Analytic Editor
-              </p>
-            </div>
-            <div className="flex flex-col" style={{ gap: 6 }}>
-              <p style={label}>Who he is</p>
-              <p style={body}>
-                Four years in intelligence, the last 18 months as an editor. Detail-oriented and a strong writer, he balances
-                editorial rigor with tight operational timelines.
-              </p>
-            </div>
-            <div className="flex flex-col" style={{ gap: 6 }}>
-              <p style={label}>What he does</p>
-              <p style={body}>
-                He is the quality gate between a draft and its release. He checks reports for accuracy, clarity, sourcing and
-                compliance before they move on.
-              </p>
-            </div>
-            <div className="flex flex-col" style={{ gap: 10 }}>
-              <p style={label}>Current tools</p>
-              <div className="flex flex-wrap" style={{ gap: 8 }}>
-                {TOOLS.map((tool) => (
-                  <ToolChip key={tool}>{tool}</ToolChip>
-                ))}
-              </div>
-            </div>
-          </div>
+  const mobile = useIsMobile();
+  const photo = (
+    <div
+      className="relative shrink-0 overflow-hidden"
+      style={{
+        width: mobile ? 112 : 340,
+        maxWidth: "100%",
+        aspectRatio: "340 / 521",
+        borderRadius: mobile ? 8 : 15,
+        boxShadow: photoShadow,
+      }}
+    >
+      <img decoding="async" loading="lazy"
+        src={marcusPhoto}
+        alt="Marcus, intelligence analytic editor"
+        className="absolute inset-0 size-full"
+        style={{ objectFit: "cover", objectPosition: "center 18%" }}
+      />
+    </div>
+  );
+  const heading = (
+    <>
+      {!mobile && <p style={label}>User persona</p>}
+      <div className="flex flex-col">
+        <p className="m-0" style={{ fontFamily: MONO, fontWeight: 700, fontSize: "var(--fs-display, 64px)", lineHeight: 1, color: FOREST }}>
+          Marcus
+        </p>
+        <p className="m-0" style={{ fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-lead, 20px)", lineHeight: "var(--lh-lead, 30px)", color: INK }}>
+          Intelligence Analytic Editor
+        </p>
+      </div>
+    </>
+  );
+  const details = (
+    <>
+      <div className="flex flex-col" style={{ gap: 6 }}>
+        <p style={label}>Who he is</p>
+        <p style={body}>
+          Four years in intelligence, the last 18 months as an editor. Detail-oriented and a strong writer, he balances
+          editorial rigor with tight operational timelines.
+        </p>
+      </div>
+      <div className="flex flex-col" style={{ gap: 6 }}>
+        <p style={label}>What he does</p>
+        <p style={body}>
+          He is the quality gate between a draft and its release. He checks reports for accuracy, clarity, sourcing and
+          compliance before they move on.
+        </p>
+      </div>
+      <div className="flex flex-col" style={{ gap: 10 }}>
+        <p style={label}>Current tools</p>
+        <div className="flex flex-wrap" style={{ gap: 8 }}>
+          {TOOLS.map((tool) => (
+            <ToolChip key={tool}>{tool}</ToolChip>
+          ))}
         </div>
+      </div>
+    </>
+  );
+  const connector = (
+    <div className="flex justify-center" aria-hidden>
+      <span style={{ width: 2, height: mobile ? 16 : 28, background: "var(--muted)" }} />
+    </div>
+  );
 
-        <div className="flex flex-col" style={{ flex: "1 0 440px", maxWidth: "100%", gap: 16, minWidth: 0 }}>
+  return (
+    <div className="flex flex-col w-full items-start" style={{ gap: mobile ? 32 : 64 }}>
+      <div className="flex w-full items-stretch" style={{ gap: mobile ? 28 : 40, flexWrap: "wrap" }}>
+        {mobile ? (
+          <div className="flex flex-col w-full min-w-0" style={{ gap: 20 }}>
+            <div className="flex items-center" style={{ gap: 20 }}>
+              {photo}
+              <div className="flex flex-col min-w-0" style={{ gap: 6 }}>{heading}</div>
+            </div>
+            {details}
+          </div>
+        ) : (
+          <div className="flex items-start min-w-0 max-md:flex-col" style={{ gap: 40, flex: "1 0 720px", maxWidth: "100%" }}>
+            {photo}
+            <div className="flex flex-col min-w-0" style={{ gap: 10, maxWidth: 400 }}>
+              {heading}
+              {details}
+            </div>
+          </div>
+        )}
+
+        <div className="flex flex-col" style={{ flex: mobile ? "1 1 100%" : "1 0 440px", maxWidth: "100%", gap: mobile ? 10 : 16, minWidth: 0 }}>
           <p style={label}>Who’s around him</p>
-          <div className="flex" style={{ gap: 16 }}>
+          <div className="flex" style={{ gap: mobile ? 10 : 16 }}>
             <PersonCard
+              compact={mobile}
               name="Raymond"
               role="Senior Reporting Authority"
               note="Consulted on sensitive wording and guidance"
             />
             <PersonCard
+              compact={mobile}
               name="Aisha"
               role="Senior Report Releaser"
               note="Sends reports for a final check, then releases them"
             />
           </div>
-          <div className="flex justify-center" aria-hidden>
-            <span style={{ width: 2, height: 28, background: "var(--muted)" }} />
-          </div>
+          {connector}
           <PersonCard
+            compact={mobile}
             name="Marcus"
             role="Intelligence Analytic Editor"
             note="Reviews every draft before it moves on to release"
             highlight
           />
-          <div className="flex justify-center" aria-hidden>
-            <span style={{ width: 2, height: 28, background: "var(--muted)" }} />
-          </div>
+          {connector}
           <PersonCard
+            compact={mobile}
             name="Jordan"
             role="Entry-level reporter"
             note="Writes the drafts and receives Marcus’s feedback"
@@ -508,8 +547,9 @@ export function MarcusPersonaCard() {
         </div>
       </div>
 
-      <div className="flex w-full items-start max-lg:flex-col" style={{ gap: 40 }}>
+      <div className="flex w-full items-start max-lg:flex-col" style={{ gap: mobile ? 24 : 40 }}>
         <FactColumn
+          compact={mobile}
           title="Responsibilities"
           items={[
             "Reviewing reports for accuracy, clarity, and compliance",
@@ -517,6 +557,7 @@ export function MarcusPersonaCard() {
           ]}
         />
         <FactColumn
+          compact={mobile}
           title="Challenges"
           items={[
             "Juggling several high-priority reports at once, each with its own deadline",
@@ -524,6 +565,7 @@ export function MarcusPersonaCard() {
           ]}
         />
         <FactColumn
+          compact={mobile}
           title="Needs"
           items={[
             "Workflow tools that show report status and priority",

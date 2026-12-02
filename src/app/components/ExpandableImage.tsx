@@ -203,7 +203,7 @@ export function ExpandableImage({
 const MIN_FIT = 1; // multiples of the fit-to-screen scale
 const MAX_SCALE = 8; // multiples of the SVG's own size
 
-function MapViewer({
+export function MapViewer({
   src,
   preview,
   alt,

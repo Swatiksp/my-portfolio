@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import journeyBg from "@/assets/prism/journey-bg.webp";
 import journeyMapFull from "@/assets/prism/journey-map-full.webp";
-import { ExpandableImage } from "./ExpandableImage";
+import { MapViewer } from "./ExpandableImage";
 import { useIsMobile } from "../lib/useIsMobile";
 
 /* ───────────── User journey map: scroll-driven scene ─────────────
@@ -59,17 +59,55 @@ export function JourneyScrollScene({ heading, mapAlt }: { heading: ReactNode; ma
   return reduced ? <StaticJourney heading={heading} mapAlt={mapAlt} /> : <ScrubbedJourney heading={heading} mapAlt={mapAlt} />;
 }
 
-/** Phones: nothing is pinned. The map is far too detailed to read at 350px, so it sits on its backdrop and opens full screen. */
+/** Phones: nothing is pinned. The map is far too detailed to read at 350px, so the card shows only its top edge rising
+    from the bottom of the frame, and a round button opens the whole map in a viewer where it can be pinched and dragged. */
 function MobileJourney({ heading, mapAlt }: { heading: ReactNode; mapAlt: string }) {
+  const [open, setOpen] = useState(false);
   return (
     <div className="flex flex-col gap-[20px] w-full">
-      {heading}
+      <div className="flex flex-col gap-[20px] w-full">{heading}</div>
       <div
-        className="w-full"
-        style={{ borderRadius: CARD_RADIUS, backgroundImage: `url(${journeyBg})`, backgroundSize: "cover", backgroundPosition: "center", padding: 14, boxSizing: "border-box" }}
+        className="w-full overflow-hidden"
+        style={{
+          borderRadius: CARD_RADIUS,
+          backgroundImage: `url(${journeyBg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          padding: "28px 14px 0",
+          boxSizing: "border-box",
+        }}
       >
-        <ExpandableImage src={journeyMapFull} alt={mapAlt} width={2200} height={4164} radius={12} />
+      <div className="relative" style={{ aspectRatio: "16 / 10" }}>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={`Open the full map: ${mapAlt}`}
+          className="absolute inset-0 block w-full overflow-hidden p-0 border-0"
+          style={{ borderRadius: "8px 8px 0 0", background: "#fff", cursor: "zoom-in", boxShadow: "0 0 0 1px rgba(0,0,0,0.12)" }}
+        >
+          <img
+            decoding="async"
+            src={journeyMapFull}
+            alt={mapAlt}
+            width={2200}
+            height={4164}
+            draggable={false}
+            className="block w-full"
+            style={{ height: "auto" }}
+          />
+        </button>
+        <span
+          aria-hidden
+          className="absolute flex items-center justify-center pointer-events-none"
+          style={{ right: 12, bottom: 12, width: 44, height: 44, borderRadius: 999, background: "#fff", color: "#1f3d2b", boxShadow: "0 2px 8px rgba(0,0,0,0.25)" }}
+        >
+          <svg width="18" height="18" viewBox="0 0 12 12" fill="none">
+            <path d="M7 1h4v4M5 11H1V7M11 1 7.5 4.5M1 11l3.5-3.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
       </div>
+      </div>
+      {open && <MapViewer src={journeyMapFull} preview={journeyMapFull} alt={mapAlt} width={2200} height={4164} onClose={() => setOpen(false)} />}
     </div>
   );
 }
