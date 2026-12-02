@@ -446,7 +446,7 @@ export function PrismCaseStudy() {
 
       <SectionFocusProvider>
       <motion.main
-        className="case-main mx-auto w-full flex flex-col"
+        className="case-main prism-main mx-auto w-full flex flex-col"
         style={{
           maxWidth: 1440,
           padding: `${NAV_H + PROGRESS_BAR_HEIGHT + 128}px 80px 40vh`,

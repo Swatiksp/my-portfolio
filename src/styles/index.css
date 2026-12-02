@@ -920,6 +920,9 @@ body {
   .mleft-deep .text-center { text-align: left !important; }
   .mleft-deep .items-center { align-items: flex-start !important; }
   .mleft-deep .justify-center { justify-content: flex-start !important; }
+  .mleft-deep .ideas-grid { justify-content: center !important; } /* the 300px cards sit centred in their container; their text stays left inside */
+  /* Prism on a phone: labels that desktop sets in capitals read as plain sentence case */
+  .prism-main [style*="uppercase"] { text-transform: none !important; letter-spacing: 0 !important; }
   .sdd-stage { gap: 8px !important; }
   .sdd-ideas { gap: 14px !important; }
   .sdd-ideas > div { gap: 6px !important; }

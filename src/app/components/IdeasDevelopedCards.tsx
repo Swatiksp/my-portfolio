@@ -93,7 +93,7 @@ const COLS = [
 
 export function IdeasDevelopedCards() {
   return (
-    <div className="flex flex-wrap justify-center w-full" style={{ gap: 40 }}>
+    <div className="ideas-grid flex flex-wrap justify-center w-full" style={{ gap: 40 }}>
       {COLS.map((col) => (
         <div key={col.title} className="flex flex-col items-center" style={{ width: 300, gap: 16 }}>
           {col.art}
