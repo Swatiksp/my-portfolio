@@ -95,7 +95,7 @@ export function OutcomeVideoCards() {
     videoRefs.current.forEach((video, i) => {
       if (!video) return;
       if (!reduceMotion && i === active) {
-        video.currentTime = 0;
+        if (video.currentTime > 0.1) video.currentTime = 0; // a seek to 0 when already there only makes Safari repaint
         video.playbackRate = PLAYBACK_RATE;
         const play = video.play();
         if (play) play.catch(() => {});
@@ -182,10 +182,27 @@ function OutcomeVideoCard({
         /* Phone: no glass frame. The recordings are 960 x 540 with about 14px of black down each side, so the
            video is drawn a little wider than its box and the black falls outside it. */
         <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${VIDEO_W - 2 * BLACK_EDGE} / ${VIDEO_H}`, borderRadius: 2 }}>
+          {/* The first frame sits under the video. Safari paints a blank frame each time a video starts or loops;
+              with the same picture underneath, that instant shows the first frame instead of a white flash. */}
+          <img
+            decoding="async"
+            src={poster}
+            alt=""
+            aria-hidden
+            draggable={false}
+            className="absolute block select-none"
+            style={{
+              top: 0,
+              left: `${(-BLACK_EDGE / (VIDEO_W - 2 * BLACK_EDGE)) * 100}%`,
+              width: `${(VIDEO_W / (VIDEO_W - 2 * BLACK_EDGE)) * 100}%`,
+              maxWidth: "none",
+              height: "100%",
+              objectFit: "cover",
+            }}
+          />
           <video
             ref={videoRef}
             src={near ? src : undefined}
-            poster={poster}
             muted
             loop
             playsInline
@@ -204,6 +221,7 @@ function OutcomeVideoCard({
               maxWidth: "none",
               height: "100%",
               objectFit: "cover",
+              background: "transparent",
             }}
           />
         </div>
