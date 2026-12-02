@@ -258,7 +258,7 @@ function EvidencePanel({ painPoint, compact = false }: { painPoint: PainPoint; c
         style={{ background: "rgba(31,61,43,0.6)" }}
       />
 
-      <div className={compact ? "relative flex flex-col" : "absolute inset-0 flex flex-col"} style={{ padding: compact ? 14 : 20, overflowY: compact ? "visible" : "auto" }}>
+      <div className={compact ? "relative flex flex-col" : "absolute inset-0 flex flex-col"} style={{ padding: compact ? 12 : 20, overflowY: compact ? "visible" : "auto" }}>
         <motion.div
           key={painPoint.title}
           className="flex flex-col flex-1"
@@ -270,15 +270,22 @@ function EvidencePanel({ painPoint, compact = false }: { painPoint: PainPoint; c
             className="flex items-baseline justify-between"
             variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
           >
-            <p className="m-0" style={{ ...T.eyebrow, color: "rgba(255,255,255,0.9)" }}>
+            <p
+              className="m-0"
+              style={
+                compact
+                  ? { fontFamily: SANS, fontWeight: 700, fontSize: "var(--fs-sec, 13px)", lineHeight: "var(--lh-sec, 20px)", color: "#fff" }
+                  : { ...T.eyebrow, color: "rgba(255,255,255,0.9)" }
+              }
+            >
               Where this came from
             </p>
-            <span style={{ fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-label, 12px)", lineHeight: "var(--lh-label, 20px)", color: "rgba(255,255,255,0.9)" }}>
+            <span style={{ fontFamily: SANS, fontWeight: 400, fontSize: compact ? "var(--fs-sec, 13px)" : "var(--fs-label, 12px)", lineHeight: compact ? "var(--lh-sec, 20px)" : "var(--lh-label, 20px)", color: "rgba(255,255,255,0.9)" }}>
               {painPoint.excerpts.length} interview excerpts
             </span>
           </motion.div>
 
-          <div className="flex flex-col" style={{ gap: compact ? 12 : 20, margin: compact ? "14px 0 0" : "auto 0" }}>
+          <div className="flex flex-col" style={{ gap: compact ? 10 : 20, margin: compact ? "10px 0 0" : "auto 0" }}>
             {painPoint.excerpts.map((ex) => (
               <motion.figure
                 key={ex.quote}
@@ -286,8 +293,8 @@ function EvidencePanel({ painPoint, compact = false }: { painPoint: PainPoint; c
                 style={{
                   background: "#ffffff",
                   borderRadius: 10,
-                  padding: 10,
-                  gap: 8,
+                  padding: compact ? 12 : 10,
+                  gap: compact ? 6 : 8,
                   boxShadow: "0 2px 7px rgba(0,0,0,0.18)",
                 }}
                 variants={{ hidden: { opacity: 0, y: 8 }, shown: { opacity: 1, y: 0 } }}
@@ -295,7 +302,7 @@ function EvidencePanel({ painPoint, compact = false }: { painPoint: PainPoint; c
               >
                 <blockquote
                   className="m-0"
-                  style={{ fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 25px)", color: "#000000" }}
+                  style={{ fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-body, 18px)", lineHeight: compact ? "var(--lh-body)" : "var(--lh-body, 25px)", color: "#000000" }}
                 >
                   “<HighlightedQuote quote={ex.quote} highlight={ex.highlight} />”
                 </blockquote>
@@ -303,11 +310,11 @@ function EvidencePanel({ painPoint, compact = false }: { painPoint: PainPoint; c
                   style={{
                     fontFamily: SANS,
                     fontWeight: 600,
-                    fontSize: "var(--fs-label, 11px)",
-                    lineHeight: "var(--lh-label, 16px)",
-                    letterSpacing: "1.1px",
-                    textTransform: "uppercase",
-                    color: "#000000",
+                    fontSize: compact ? "var(--fs-sec, 13px)" : "var(--fs-label, 11px)",
+                    lineHeight: compact ? "var(--lh-sec, 20px)" : "var(--lh-label, 16px)",
+                    letterSpacing: compact ? 0 : "1.1px",
+                    textTransform: compact ? "none" : "uppercase",
+                    color: compact ? "rgba(0,0,0,0.6)" : "#000000",
                   }}
                 >
                   Marcus Interview {ex.interview}
@@ -674,12 +681,12 @@ export function PrismCaseStudy() {
             <p className="m-0" style={{ ...T.muted, fontSize: "var(--fs-sec, 16px)", lineHeight: "var(--lh-sec, 24px)" }}>{isMobile ? "Tap" : "Hover over"} each item to see excerpts from the interviews for that area.</p>
             <div className="case-stack grid grid-cols-[minmax(0,630fr)_minmax(0,650fr)] gap-x-[40px] w-full items-start" style={{ marginTop: 0 }}>
               {!isMobile && <EvidencePanel painPoint={PAIN_POINTS[activePain]} />}
-              <div ref={painListRef} className="relative flex flex-col gap-[24px]" style={{ paddingLeft: 20, paddingTop: 0 }}>
+              <div ref={painListRef} className={isMobile ? "relative flex flex-col gap-[20px]" : "relative flex flex-col gap-[24px]"} style={{ paddingLeft: isMobile ? 16 : 20, paddingTop: 0 }}>
                 {painBar && (
                   <motion.div
                     aria-hidden
                     className="absolute"
-                    style={{ left: 0, width: 6, borderRadius: 10, background: C.bar, pointerEvents: "none" }}
+                    style={{ left: 0, width: isMobile ? 4 : 6, borderRadius: 10, background: C.bar, pointerEvents: "none" }}
                     initial={false}
                     animate={{ top: painBar.top, height: painBar.height }}
                     transition={{ type: "spring", stiffness: 420, damping: 38 }}
@@ -710,14 +717,14 @@ export function PrismCaseStudy() {
                       className="flex flex-col gap-[10px] cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-4"
                       style={{
                         opacity: active ? 1 : 0.45,
-                        transform: active ? "translateX(6px)" : "none",
+                        transform: active && !isMobile ? "translateX(6px)" : "none",
                         transition: "opacity 200ms ease, transform 200ms ease",
                         outlineColor: C.forest,
                       }}
                     >
-                      <div className="flex gap-[20px] items-start">
-                        <span style={T.painIndex}>[{i + 1}]</span>
-                        <span style={{ ...T.painTitle, fontWeight: active ? 700 : 400 }}>{pp.title}</span>
+                      <div className={isMobile ? "flex gap-[10px] items-start" : "flex gap-[20px] items-start"}>
+                        <span style={isMobile ? { ...T.painIndex, fontSize: "var(--fs-lead)", lineHeight: "var(--lh-lead)" } : T.painIndex}>[{i + 1}]</span>
+                        <span style={{ ...T.painTitle, ...(isMobile ? { fontSize: "var(--fs-lead)", lineHeight: "var(--lh-lead)" } : null), fontWeight: active ? 700 : 400 }}>{pp.title}</span>
                       </div>
                       <P>{pp.desc}</P>
                       {/* on a phone the interview excerpts open under the pain point that was tapped */}
