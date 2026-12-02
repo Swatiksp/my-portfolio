@@ -53,6 +53,13 @@ html[data-theme="dark"] {
 }
 /* black line drawings on a transparent ground: white lines in dark mode */
 html[data-theme="dark"] .theme-lineart { filter: invert(1); }
+/* sticky title bars: a frosted page-coloured strip so excerpts scroll cleanly beneath them */
+.pain-sticky {
+  background: color-mix(in srgb, var(--page) 95%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html[data-theme="dark"] .pain-sticky { background: rgba(0, 0, 0, 0.92); }
 html[data-theme="dark"],
 html[data-theme="dark"] body {
   background-color: #000000;

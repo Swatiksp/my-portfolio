@@ -678,7 +678,26 @@ export function PrismCaseStudy() {
 
           <Focus index={11} className="flex flex-col gap-[20px] w-full">
             <H1>Five pains we designed against</H1>
-            <p className="m-0" style={{ ...T.muted, fontSize: "var(--fs-sec, 16px)", lineHeight: "var(--lh-sec, 24px)" }}>{isMobile ? "Tap" : "Hover over"} each item to see excerpts from the interviews for that area.</p>
+            <p className="m-0" style={{ ...T.muted, fontSize: "var(--fs-sec, 16px)", lineHeight: "var(--lh-sec, 24px)" }}>{isMobile ? "Scroll to move through each pain point and its excerpts from the interviews." : "Hover over each item to see excerpts from the interviews for that area."}</p>
+            {isMobile ? (
+              <div className="flex flex-col w-full" style={{ gap: 28 }}>
+                {PAIN_POINTS.map((pp, i) => (
+                  <div key={pp.title} className="relative flex flex-col" style={{ paddingLeft: 16, gap: 10 }}>
+                    <span aria-hidden className="absolute" style={{ left: 0, top: 4, bottom: 0, width: 4, borderRadius: 10, background: C.bar }} />
+                    {/* the title stays pinned under the nav while its excerpts scroll past, then the next pain point takes over */}
+                    <div
+                      className="pain-sticky flex gap-[10px] items-start"
+                      style={{ position: "sticky", top: NAV_H, zIndex: 2, padding: "8px 0" }}
+                    >
+                      <span style={{ ...T.painIndex, fontSize: "var(--fs-lead)", lineHeight: "var(--lh-lead)" }}>[{i + 1}]</span>
+                      <span style={{ ...T.painTitle, fontSize: "var(--fs-lead)", lineHeight: "var(--lh-lead)", fontWeight: 700 }}>{pp.title}</span>
+                    </div>
+                    <P>{pp.desc}</P>
+                    <EvidencePanel painPoint={pp} compact />
+                  </div>
+                ))}
+              </div>
+            ) : (
             <div className="case-stack grid grid-cols-[minmax(0,630fr)_minmax(0,650fr)] gap-x-[40px] w-full items-start" style={{ marginTop: 0 }}>
               {!isMobile && <EvidencePanel painPoint={PAIN_POINTS[activePain]} />}
               <div ref={painListRef} className={isMobile ? "relative flex flex-col gap-[20px]" : "relative flex flex-col gap-[24px]"} style={{ paddingLeft: isMobile ? 16 : 20, paddingTop: 0 }}>
@@ -734,6 +753,7 @@ export function PrismCaseStudy() {
                 })}
               </div>
             </div>
+            )}
           </Focus>
         </section>
 
