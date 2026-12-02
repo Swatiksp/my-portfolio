@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useIsMobile } from "../lib/useIsMobile";
 import { useReducedMotion } from "motion/react";
 import { useNearViewport } from "../lib/useNearViewport";
 import cardBg from "@/assets/final-outcomes/bg.jpg";
@@ -9,6 +10,10 @@ const SANS = "'Roboto', sans-serif";
 // The recordings were slow enough to read as stills, so they play faster.
 const PLAYBACK_RATE = 1.8;
 
+// the recordings themselves: 960 x 540, with a strip of black down each side
+const VIDEO_W = 960;
+const VIDEO_H = 540;
+const BLACK_EDGE = 14;
 const MEDIA_W = 1280;
 const MEDIA_H = 757;
 
@@ -141,6 +146,8 @@ function OutcomeVideoCard({
   // source once it is close to the screen.
   const holderRef = useRef<HTMLDivElement | null>(null);
   const near = useNearViewport(holderRef, "2000px 0px");
+  const mobile = useIsMobile();
+  const poster = src.replace("/final-outcomes/", "/final-outcomes/posters/").replace(/\.mp4$/, ".jpg");
   return (
     <div
       ref={(el) => {
@@ -171,7 +178,36 @@ function OutcomeVideoCard({
         </p>
       </div>
 
-      {/* Container — 1280 × 757, radius 20, clipped */}
+      {mobile ? (
+        /* Phone: no glass frame. The recordings are 960 x 540 with about 14px of black down each side, so the
+           video is drawn a little wider than its box and the black falls outside it. */
+        <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${VIDEO_W - 2 * BLACK_EDGE} / ${VIDEO_H}`, borderRadius: 2 }}>
+          <video
+            ref={videoRef}
+            src={near ? src : undefined}
+            poster={poster}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            onLoadedMetadata={(e) => { e.currentTarget.playbackRate = PLAYBACK_RATE; }}
+            onLoadedData={(e) => {
+              if (playWhenReady) e.currentTarget.play().catch(() => {});
+            }}
+            disablePictureInPicture
+            aria-label={title}
+            className="absolute block"
+            style={{
+              top: 0,
+              left: `${(-BLACK_EDGE / (VIDEO_W - 2 * BLACK_EDGE)) * 100}%`,
+              width: `${(VIDEO_W / (VIDEO_W - 2 * BLACK_EDGE)) * 100}%`,
+              maxWidth: "none",
+              height: "100%",
+              objectFit: "cover",
+            }}
+          />
+        </div>
+      ) : (
       <div
         className="relative w-full overflow-hidden"
         style={{ aspectRatio: `${MEDIA_W} / ${MEDIA_H}`, borderRadius: 20 }}
@@ -227,6 +263,7 @@ function OutcomeVideoCard({
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }

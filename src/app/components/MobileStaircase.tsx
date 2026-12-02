@@ -398,6 +398,11 @@ function MobileTile({
 
   const pad = heroPad(from.width);
   const radius = heroRadius(from.width);
+  const artRadius = Math.max(6, radius - pad);
+  // The glass frame stays put and only reshapes (thicker, rounder as a tile; thin as a card). The artwork and the
+  // poster are the two faces inside it, and only they turn.
+  const frameRadius = useTransform(flip, (v) => lerp(CARD_RADIUS, radius, v / 180));
+  const framePad = useTransform(flip, (v) => lerp(CARD_PAD, pad, v / 180));
   const glass: CSSProperties = {
     background: "rgba(255,255,255,0.55)",
     border: `${CARD_BORDER}px solid rgba(255,255,255,0.9)`,
@@ -413,42 +418,45 @@ function MobileTile({
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, delay: (LAST - index) * 0.06, ease: "easeOut" }}
     >
-      <div
+      <motion.div
         className="relative w-full h-full"
         style={{
           cursor: interactive ? "pointer" : "default",
-          borderRadius: isGrid ? CARD_RADIUS : radius,
+          borderRadius: frameRadius,
           boxShadow: dark ? "none" : isGrid ? "0px 16px 20px rgba(89,51,13,0.24)" : "0px 8px 12px rgba(89,51,13,0.2)",
           transition: "box-shadow 0.4s ease",
         }}
         onClick={() => interactive && onOpen(project.slug)}
       >
-        {/* Back face: the artwork, in a glass tile (the staircase) */}
-        <motion.div className="absolute inset-0 flex flex-col items-start" style={{ ...glass, ...backFlip, borderRadius: radius, padding: pad }}>
-          <div
-            className="relative w-full shrink-0"
-            style={{ aspectRatio: `1 / ${TILE_RATIO}`, borderRadius: Math.max(6, radius - pad), overflow: "hidden", background: dark ? "rgba(255,255,255,0.1)" : undefined }}
-          >
-            {dark && flatSrc ? (
-              <FrostBitmap bitmap={flatSrc} radius={Math.max(6, radius - pad)} />
-            ) : (
-              <img decoding="async" src={tileSrc} alt="" draggable={false} className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
-            )}
-          </div>
-        </motion.div>
-
-        {/* Front face: the craft card */}
-        <motion.div className="craft-card-face absolute inset-0 flex flex-col overflow-hidden" style={{ ...glass, ...frontFlip, borderRadius: CARD_RADIUS, padding: CARD_PAD }}>
-          <div className="relative w-full h-full min-h-0" style={{ borderRadius: IMAGE_RADIUS, overflow: "hidden", boxShadow: dark ? "none" : "0px 2px 7px 5px rgba(0,0,0,0.1)" }}>
+        <motion.div className="absolute inset-0" style={{ ...glass, borderRadius: frameRadius, padding: framePad }}>
+          <div className="relative w-full h-full">
+            {/* Back face: the artwork (the staircase) */}
             <motion.div
-              className="poster-mobile"
-              style={{ position: "absolute", left: 0, top: 0, width: gridInnerW, height: gridInnerH, scaleX: posterScaleX, scaleY: posterScaleY, transformOrigin: "0 0" }}
+              className="absolute inset-0"
+              style={{ ...backFlip, borderRadius: artRadius, overflow: "hidden", background: dark ? "rgba(255,255,255,0.1)" : undefined }}
             >
-              {craftReady && <CraftFor slug={project.slug} />}
+              {dark && flatSrc ? (
+                <FrostBitmap bitmap={flatSrc} radius={artRadius} />
+              ) : (
+                <img decoding="async" src={tileSrc} alt="" draggable={false} className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+              )}
+            </motion.div>
+
+            {/* Front face: the craft card's poster */}
+            <motion.div
+              className="craft-card-face absolute inset-0 overflow-hidden"
+              style={{ ...frontFlip, borderRadius: IMAGE_RADIUS, boxShadow: dark ? "none" : "0px 2px 7px 5px rgba(0,0,0,0.1)" }}
+            >
+              <motion.div
+                className="poster-mobile"
+                style={{ position: "absolute", left: 0, top: 0, width: gridInnerW, height: gridInnerH, scaleX: posterScaleX, scaleY: posterScaleY, transformOrigin: "0 0" }}
+              >
+                {craftReady && <CraftFor slug={project.slug} />}
+              </motion.div>
             </motion.div>
           </div>
         </motion.div>
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

@@ -3,6 +3,8 @@ import type { CSSProperties } from "react";
 import { useReducedMotion } from "motion/react";
 import marcusPhoto from "@/assets/prism/marcus-persona.webp";
 import { PROGRESS_BAR_HEIGHT } from "./SectionProgressBar";
+import { useIsMobile } from "../lib/useIsMobile";
+import { useViewportRange } from "../lib/useStableVh";
 
 // Theme tokens (index.css): original light colours, flipped in dark mode.
 const FOREST = "var(--forest)"; // green used as text
@@ -73,9 +75,9 @@ const HOLD_START = 60;
 const HOLD_END = 140;
 const PER_STEP = 380;
 const STEP_COUNT = 5;
-const STAGE_W = 930;
-const STAGE_H = 435;
-const PHOTO = { w: 218, h: 290, x: (930 - 218) / 2, y: 70 };
+const DESKTOP_STAGE_W = 930;
+const DESKTOP_STAGE_H = 435;
+const DESKTOP_PHOTO = { w: 218, h: 290, x: (930 - 218) / 2, y: 70 };
 
 const INTRO_LINE = "He’s a quality gate between an intelligence draft and its release to the world.";
 const SUBHEAD = "Why his current tools slow him down";
@@ -114,6 +116,19 @@ const PILLS: Pill[] = [
     y: 6,
     r: -12.11,
   },
+];
+
+/* On a phone the 930px stage would be scaled to a third and the pills could not be read, so it gets its own,
+   smaller arrangement at close to real size. There is no room beside the photo, so the pills come out from behind
+   it upward and downward: two above, two below. They stay behind the photo, so while they are hidden none of
+   them shows over his face. */
+const STAGE_M = { w: 340, h: 340 };
+const PHOTO_M = { w: 150, h: 200, x: (340 - 150) / 2, y: 70 };
+const PILLS_M: Pick<Pill, "x" | "y" | "r">[] = [
+  { x: 78, y: -122, r: 5.16 }, // Policy databases, above right
+  { x: -72, y: -118, r: 9.26 }, // Email, above left
+  { x: -62, y: 124, r: -5.61 }, // Document software, below left
+  { x: 90, y: 118, r: -12.11 }, // Pen and paper, below right
 ];
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -216,6 +231,7 @@ function FactColumn({ title, items }: { title: string; items: string[] }) {
 }
 
 function MeetMarcusStage({ t }: { t: number }) {
+  const mobile = useIsMobile();
   const subOp = clamp((t - 0.12) / 0.4, 0, 1);
   const caption = captionFor(t);
 
@@ -240,13 +256,14 @@ function MeetMarcusStage({ t }: { t: number }) {
             lineHeight: "var(--lh-body, 24px)",
             color: FOREST,
             opacity: subOp,
-            maxHeight: subOp > 0.02 ? 48 : 0,
+            // on a phone the line's space is always kept, so the stage does not change height (and shift) as it appears
+            maxHeight: subOp > 0.02 || mobile ? 48 : 0,
             overflow: "hidden",
           }}
         >
           {SUBHEAD}
         </p>
-        <p className="m-0" style={{ ...body, lineHeight: "28px", minHeight: 56 }}>
+        <p className="m-0" style={{ ...body, lineHeight: mobile ? "22px" : "28px", minHeight: mobile ? 88 : 56 }}>
           {caption}
         </p>
       </div>
@@ -255,6 +272,10 @@ function MeetMarcusStage({ t }: { t: number }) {
 }
 
 function MeetMarcusOrbit({ t }: { t: number }) {
+  const mobile = useIsMobile();
+  const STAGE_W = mobile ? STAGE_M.w : DESKTOP_STAGE_W;
+  const STAGE_H = mobile ? STAGE_M.h : DESKTOP_STAGE_H;
+  const PHOTO = mobile ? PHOTO_M : DESKTOP_PHOTO;
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
@@ -266,7 +287,7 @@ function MeetMarcusOrbit({ t }: { t: number }) {
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [STAGE_W]);
 
   return (
     <div ref={wrapRef} className="relative w-full" style={{ maxWidth: STAGE_W, height: STAGE_H * scale }}>
@@ -281,7 +302,8 @@ function MeetMarcusOrbit({ t }: { t: number }) {
           isolation: "isolate",
         }}
       >
-        {PILLS.map((pill, i) => {
+        {PILLS.map((basePill, i) => {
+          const pill = mobile ? { ...basePill, ...PILLS_M[i] } : basePill;
           const p = pillProgress(t, i);
           const ox = lerp(0, pill.x, p);
           const oy = lerp(0, pill.y, p);
@@ -347,7 +369,7 @@ function MeetMarcusScrub() {
   const containerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [t, setT] = useState(0);
-  const [vh, setVh] = useState(() => (typeof window === "undefined" ? 900 : window.innerHeight));
+  const { small: vh } = useViewportRange();
   const [stageH, setStageH] = useState(0);
 
   const stickyTop = stickyTopFor(vh, stageH);
@@ -361,12 +383,7 @@ function MeetMarcusScrub() {
     ro.observe(el);
     measure();
     document.fonts?.ready.then(measure).catch(() => {});
-    const onResize = () => setVh(window.innerHeight);
-    window.addEventListener("resize", onResize);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", onResize);
-    };
+    return () => ro.disconnect();
   }, []);
 
   useEffect(() => {

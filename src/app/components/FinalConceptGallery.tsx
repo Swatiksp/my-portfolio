@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNearViewport } from "../lib/useNearViewport";
+import { useIsMobile } from "../lib/useIsMobile";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import s1 from "@/assets/final-concept/final-1.jpg";
@@ -83,6 +84,8 @@ const SCREENS: readonly Screen[] = [
  */
 export function FinalConceptGallery() {
   const reduceMotion = useReducedMotion();
+  const mobile = useIsMobile();
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const near = useNearViewport(rootRef);
   const [active, setActive] = useState(0);
@@ -137,6 +140,97 @@ export function FinalConceptGallery() {
 
   return (
     <div ref={rootRef} className="flex flex-col gap-[16px] w-full">
+      {mobile ? (
+        /* Phone: no card around it, so the screen and the bar run the full width of the column. The screen, a segmented bar under it (one segment per screen; the active one is the timer),
+           then the title and the note. Swipe sideways or tap a segment to change screens. */
+        <div
+          className="concept-carousel flex flex-col"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="High-fidelity screens of the infinity canvas, as they stood before the final critique"
+          style={{ gap: 10 }}
+        >
+          <div
+            style={{ touchAction: "pan-y" }}
+            onPointerDown={(e) => {
+              swipe.current = { x: e.clientX, y: e.clientY };
+            }}
+            onPointerUp={(e) => {
+              const st = swipe.current;
+              swipe.current = null;
+              if (!st) return;
+              const dx = e.clientX - st.x;
+              const dy = e.clientY - st.y;
+              if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+            }}
+            onPointerCancel={() => {
+              swipe.current = null;
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label={`Open full size: ${current.title}`}
+              className="relative block w-full border-0 p-0 overflow-hidden outline-none"
+              style={{ aspectRatio: `${ASPECT}`, borderRadius: 2, background: "#fff", boxShadow: "0 1px 4px rgba(0,0,0,0.12)" }}
+            >
+              <AnimatePresence initial={false} mode="popLayout">
+                <motion.img
+                  key={current.image}
+                  src={near ? current.image : undefined}
+                  alt={current.alt}
+                  draggable={false}
+                  className="absolute inset-0 block w-full h-full object-cover select-none"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </AnimatePresence>
+            </button>
+          </div>
+
+          <div className="flex" style={{ gap: 2 }} role="tablist" aria-label="Screens">
+            {SCREENS.map((s, i) => {
+              const isActive = i === active;
+              return (
+                <button
+                  key={s.image}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Show screen ${i + 1}: ${s.title}`}
+                  onClick={() => goTo(i)}
+                  className="flex-1 min-w-0 border-0 bg-transparent p-0 outline-none flex items-center"
+                  style={{ height: 20 }}
+                >
+                  <span className="block w-full overflow-hidden" style={{ height: 4, borderRadius: 2, background: "var(--track)" }}>
+                    {i < active && <span className="block w-full h-full" style={{ background: FOREST }} />}
+                    {isActive && !reduceMotion && (
+                      <span
+                        key={`${active}-${prev}`}
+                        className="concept-progress-fill block w-full h-full"
+                        style={{ background: FOREST, animationDuration: `${DWELL}ms` }}
+                        onAnimationEnd={next}
+                      />
+                    )}
+                    {isActive && reduceMotion && <span className="block w-full h-full" style={{ background: FOREST }} />}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-col" style={{ gap: 4, minHeight: 96 }} aria-live={reduceMotion ? "polite" : "off"}>
+            <p className="m-0" style={{ fontFamily: SANS, fontWeight: 700, fontSize: "var(--fs-lead, 16px)", lineHeight: "var(--lh-lead, 24px)", color: INK }}>
+              {current.title}
+            </p>
+            <p className="m-0" style={{ fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-body, 14px)", lineHeight: "var(--lh-body, 22px)", color: MUTED }}>
+              {current.note}
+            </p>
+          </div>
+        </div>
+      ) : (
       <div
         className="concept-carousel relative w-full overflow-hidden"
         role="region"
@@ -239,6 +333,7 @@ export function FinalConceptGallery() {
           })}
         </div>
       </div>
+      )}
 
       <p className="m-0" style={{ fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-sec, 13px)", lineHeight: "var(--lh-sec, 18px)", color: INK }}>
         Shown as they were before the final feedback session. I’ve since revised the high-fidelity wire frames based on that feedback.
