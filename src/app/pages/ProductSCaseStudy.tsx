@@ -138,7 +138,7 @@ function MethodRow({
 }) {
   return (
     <div
-      className={`method-row flex items-start justify-center max-w-full${inverted ? " method-row-inverted" : ""}`}
+      className={`method-row flex items-center justify-center max-w-full${inverted ? " method-row-inverted" : ""}`}
       style={{
         gap: 10,
         flexWrap: "wrap",
@@ -574,11 +574,13 @@ export function ProductSCaseStudy() {
               <H1>So what’s the issue?</H1>
               <div className="flex flex-col items-center w-full" style={{ gap: 12, maxWidth: 800 }}>
                 <P style={{ fontSize: "var(--fs-h3, 24px)", lineHeight: "var(--lh-h3, 34px)" }}>
-                  <B>SDD only works if the spec is complete, but specs rarely are</B>
+                  <B>SDD only works if the specification is complete, which they rarely are.</B>
                 </P>
-                <P style={{ fontSize: "var(--fs-h3, 24px)", lineHeight: "var(--lh-h3, 34px)" }}>
-                  AI agents fill the gaps with assumptions nobody sees, and our project sponsor, a large US-based IT and technology consulting company, asked us to find a way to make SDD an
-                  effective method for coding.
+                <P style={{ fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 28px)" }}>
+                  Our project sponsor, a large US-based IT and technology consulting company, asked us to find a way to make SDD an effective method for coding.
+                </P>
+                <P style={{ fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 28px)" }}>
+                  So AI agents don’t fill the gaps with assumptions nobody can see.
                 </P>
               </div>
             </Focus>

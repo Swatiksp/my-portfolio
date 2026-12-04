@@ -627,7 +627,10 @@ function RequirementsScene({ q, resolve = 0, press = 0 }: { q: number; resolve?:
 /* Layout                                                              */
 /* ------------------------------------------------------------------ */
 
-const TEXT_W = 250;
+// Each beat's text column is as wide as its own copy needs so that no line ends on a lone word ("it", "see", ...). The
+// widths were measured against the real fonts; TEXT_W is the widest of them and is the slot the panel makes room for.
+const STEP_TEXT_W = [298, 260, 303, 257, 284, 311, 314, 291, 295, 321];
+const TEXT_W = Math.max(...STEP_TEXT_W);
 const GAP = 28;
 const PANEL_H_WIDE = 600;
 const PANEL_H_NARROW = 460;
@@ -679,11 +682,11 @@ function StepCopy({ i, style }: { i: number; style?: CSSProperties }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 10, textAlign: "left", ...style }}>
       <h3
         className="m-0"
-        style={{ fontFamily: "'Newsreader', 'Iowan Old Style', Georgia, serif", fontWeight: 400, fontSize: "var(--fs-h2, 30px)", lineHeight: "var(--lh-h2, 36px)", letterSpacing: "-0.015em", color: "#fff" }}
+        style={{ fontFamily: "'Newsreader', 'Iowan Old Style', Georgia, serif", fontWeight: 400, fontSize: "var(--fs-h2, 30px)", lineHeight: "var(--lh-h2, 36px)", letterSpacing: "-0.015em", color: "#fff", textWrap: "balance" }}
       >
         {STEPS[i].title}
       </h3>
-      <p className="m-0" style={{ fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-lead, 18px)", lineHeight: "var(--lh-lead, 28px)", color: "rgba(255,255,255,0.78)" }}>
+      <p className="m-0" style={{ fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-lead, 18px)", lineHeight: "var(--lh-lead, 28px)", color: "rgba(255,255,255,0.78)", textWrap: "pretty" }}>
         {STEPS[i].body}
       </p>
     </div>
@@ -919,19 +922,26 @@ export function ConceptScrollStory() {
               display: "flex",
               alignItems: "center",
               gap: 16,
-              padding: "10px 10px 10px 18px",
               maxWidth: "calc(100vw - 24px)",
-              background: "rgba(20,21,23,0.92)",
-              border: "1px solid rgba(255,255,255,0.14)",
-              borderRadius: 999,
-              backdropFilter: "blur(10px)",
-              boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
               fontFamily: SANS,
+              // Wide screens: just the dashes, no pill, counter or skip button. Phones keep the full bar.
+              ...(narrow
+                ? {
+                    padding: "10px 10px 10px 18px",
+                    background: "rgba(20,21,23,0.92)",
+                    border: "1px solid rgba(255,255,255,0.14)",
+                    borderRadius: 999,
+                    backdropFilter: "blur(10px)",
+                    boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
+                  }
+                : { padding: 0 }),
             }}
           >
-            <span style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap", minWidth: 38 }}>
-              {active + 1} / {N}
-            </span>
+            {narrow && (
+              <span style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap", minWidth: 38 }}>
+                {active + 1} / {N}
+              </span>
+            )}
             <div className="flex items-center max-sm:hidden" style={{ gap: 6 }}>
               {STEPS.map((st, i) => (
                 <button
@@ -960,6 +970,7 @@ export function ConceptScrollStory() {
                 </button>
               ))}
             </div>
+            {narrow && (
             <button
               type="button"
               onClick={skipToScreens}
@@ -984,6 +995,7 @@ export function ConceptScrollStory() {
                 <path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
+            )}
           </nav>,
           document.body,
         );
@@ -1001,7 +1013,7 @@ export function ConceptScrollStory() {
             : {
                 position: "absolute",
                 top: "50%",
-                width: TEXT_W,
+                width: STEP_TEXT_W[i],
                 [right ? "right" : "left"]: 0,
                 transform: `translateY(calc(-50% + ${(1 - w[i]) * 12}px))`,
               };

@@ -28,44 +28,7 @@ const SCREENS = [
 const CARD_W = 880;
 const GAP = 24;
 
-function Arrow({ dir, disabled, onClick }: { dir: "left" | "right"; disabled: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-label={dir === "left" ? "Previous screen" : "Next screen"}
-      onClick={onClick}
-      disabled={disabled}
-      style={{
-        width: 44,
-        height: 44,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        borderRadius: 999,
-        border: "1px solid rgba(255,255,255,0.28)",
-        background: "transparent",
-        color: "#fff",
-        cursor: disabled ? "default" : "pointer",
-        opacity: disabled ? 0.3 : 1,
-        transition: "opacity 200ms ease, background 200ms ease",
-      }}
-      onMouseEnter={(e) => !disabled && (e.currentTarget.style.background = "rgba(255,255,255,0.1)")}
-      onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-    >
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-        <path
-          d={dir === "left" ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5"}
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </button>
-  );
-}
-
-/** A sideways row of the high-fidelity screens. Scroll, drag, use the arrows or the arrow keys. */
+/** A sideways row of the high-fidelity screens. Scroll, drag, tap a pagination dash or use the arrow keys. */
 export function ScreensGallery() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -123,8 +86,8 @@ export function ScreensGallery() {
         >
           The screens in the interface
         </h2>
-        <p className="m-0" style={{ fontFamily: SANS, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 28px)", color: "rgba(255,255,255,0.78)", maxWidth: 570 }}>
-          A typed spec and a long document, talking to the AI, and the state where everything is resolved.
+        <p className="m-0" style={{ fontFamily: SANS, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 28px)", color: "rgba(255,255,255,0.78)", maxWidth: 720, textWrap: "pretty" }}>
+          The interface accepts specifications in typed and long document formats.
         </p>
       </div>
 
@@ -218,14 +181,30 @@ export function ScreensGallery() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between w-full">
-        <span style={{ fontFamily: SANS, fontSize: "var(--fs-sec, 13px)", color: "rgba(255,255,255,0.5)" }}>
-          {active + 1} of {SCREENS.length}<span className="m-hide"> · scroll sideways, drag, or use the arrows</span>
-        </span>
-        <div className="flex" style={{ gap: 8 }}>
-          <Arrow dir="left" disabled={active <= 0} onClick={() => go(active - 1)} />
-          <Arrow dir="right" disabled={active >= SCREENS.length - 1} onClick={() => go(active + 1)} />
-        </div>
+      {/* just the pagination: one dash per screen, the current one longer; tap a dash to go there */}
+      <div className="flex items-center justify-center w-full" style={{ gap: 6 }} role="group" aria-label="Screens">
+        {SCREENS.map((sc, i) => (
+          <button
+            key={sc.title}
+            type="button"
+            aria-label={`Screen ${i + 1} of ${SCREENS.length}: ${sc.title}`}
+            aria-current={i === active ? "step" : undefined}
+            onClick={() => go(i)}
+            className="border-none cursor-pointer"
+            style={{ padding: "12px 0", background: "transparent" }}
+          >
+            <span
+              style={{
+                display: "block",
+                width: i === active ? 26 : 14,
+                height: 4,
+                borderRadius: 2,
+                background: i === active ? "#fff" : i < active ? "rgba(255,255,255,0.55)" : "rgba(255,255,255,0.22)",
+                transition: "width 250ms ease, background 250ms ease",
+              }}
+            />
+          </button>
+        ))}
       </div>
     </div>
   );

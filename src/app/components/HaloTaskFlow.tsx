@@ -1,4 +1,3 @@
-import { useLayoutEffect, useRef } from "react";
 import { useIsMobile } from "../lib/useIsMobile";
 const FONT = "'Roboto', sans-serif";
 
@@ -14,11 +13,9 @@ const C = {
   label: "#3A3A3A",
 };
 
-const CX = 520;
-const TALK = 200;
-const TYPE = 840;
-const LOOP = 800;
-const COL_W = 248;
+// Desktop layout (1040 wide). A phone gets a narrower one, so the whole chart fits the screen without scrolling sideways.
+const DESKTOP = { vbW: 1040, CX: 520, TALK: 200, TYPE: 840, LOOP: 800, COL_W: 248 };
+const PHONE = { vbW: 420, CX: 210, TALK: 100, TYPE: 320, LOOP: 392, COL_W: 176 };
 
 function Lines({
   x,
@@ -159,13 +156,8 @@ function EdgeLabel({
 }
 
 export function HaloTaskFlow() {
-  // On a phone the chart is wider than the screen: start with its spine (and the Talk / Type branches) in view.
   const mobile = useIsMobile();
-  const scrollRef = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const el = scrollRef.current;
-    if (el && mobile) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
-  }, [mobile]);
+  const { vbW, CX, TALK, TYPE, LOOP, COL_W } = mobile ? PHONE : DESKTOP;
   const home = { x: CX - 110, y: 16, w: 220, h: 50 };
   const inRx = 92;
   const inRy = 56;
@@ -200,18 +192,17 @@ export function HaloTaskFlow() {
   const buildMid = build.y + build.h / 2;
   const buildRight = build.x + build.w;
   const vbH = end.y + end.h + 28;
-  const vbW = 1040;
 
   const arrow = "url(#halo-flow-arrow)";
 
   return (
     <div className="w-full">
-    <div ref={scrollRef} className="w-full" style={{ overflowX: "auto" }}>
+    <div className="w-full" style={{ overflowX: mobile ? "visible" : "auto" }}>
       <svg
         viewBox={`0 0 ${vbW} ${vbH}`}
         role="img"
         aria-labelledby="halo-task-flow-title halo-task-flow-desc"
-        style={{ display: "block", width: "100%", minWidth: 720, height: "auto" }}
+        style={{ display: "block", width: "100%", minWidth: mobile ? 0 : 720, height: "auto" }}
       >
         <title id="halo-task-flow-title">Halo Conversations general task flow</title>
         <desc id="halo-task-flow-desc">
@@ -339,11 +330,6 @@ export function HaloTaskFlow() {
         <Pill x={end.x} y={end.y} w={end.w} h={end.h} lines={["Back to homepage"]} />
       </svg>
     </div>
-      {mobile && (
-        <p className="m-0" style={{ marginTop: 10, fontFamily: FONT, fontSize: 13, lineHeight: "18px", color: "rgba(var(--ink-rgb),0.5)", textAlign: "center" }}>
-          Swipe sideways to follow both paths.
-        </p>
-      )}
     </div>
   );
 }

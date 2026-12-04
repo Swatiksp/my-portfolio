@@ -1,6 +1,7 @@
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteNav } from "../components/SiteNav";
-import { useContext } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { CSSProperties, ReactNode } from "react";
 import { TypeIn } from "../components/TypeIn";
 import { CaseHero, HeroPill } from "../components/CaseHero";
@@ -402,10 +403,79 @@ function PersonaCard({ person }: { person: Persona }) {
   );
 }
 
+/** Phones: the task flow is a long scroll, so while any of it is on screen a round-cornered button sits at the bottom
+    right and jumps straight to the wireframes that follow. */
+const LOFI_ID = "halo-lofi-wireframes";
+
+function SkipTaskFlow({ children }: { children: ReactNode }) {
+  const isMobile = useIsMobile();
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!isMobile || !el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0, rootMargin: "-80px 0px 0px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [isMobile]);
+
+  const skip = () => {
+    const target = document.getElementById(LOFI_ID);
+    if (!target) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  };
+
+  return (
+    <div ref={ref} className="w-full">
+      {children}
+      {isMobile &&
+        createPortal(
+          <button
+            type="button"
+            onClick={skip}
+            aria-label="Skip the task flow and go to the low-fidelity wireframes"
+            tabIndex={visible ? 0 : -1}
+            className="flex items-center"
+            style={{
+              position: "fixed",
+              right: 16,
+              bottom: "calc(16px + env(safe-area-inset-bottom, 0px))",
+              zIndex: 60,
+              gap: 8,
+              padding: "12px 16px",
+              border: 0,
+              borderRadius: 999,
+              background: C.forest,
+              color: "#fff",
+              fontFamily: SANS,
+              fontWeight: 500,
+              fontSize: 14,
+              lineHeight: "20px",
+              boxShadow: "0 6px 16px -4px rgba(0,0,0,0.28)",
+              cursor: "pointer",
+              opacity: visible ? 1 : 0,
+              transform: visible ? "translateY(0)" : "translateY(12px)",
+              pointerEvents: visible ? "auto" : "none",
+              transition: "opacity 220ms ease, transform 220ms ease",
+            }}
+          >
+            Skip task flow
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
+              <path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>,
+          document.body,
+        )}
+    </div>
+  );
+}
+
 function DesignExecution() {
   const isMobile = useIsMobile();
   return (
-    <div className="flex flex-col w-full" style={{ gap: 20 }}>
+    <div id={LOFI_ID} className="flex flex-col w-full" style={{ gap: 20, scrollMarginTop: 90 }}>
       <div className="flex flex-col" style={{ gap: 20 }}>
         <H1>Design Execution</H1>
         <p className="m-0" style={{ ...T.body, lineHeight: "var(--lh-body, 28px)", maxWidth: 570 }}>
@@ -594,7 +664,9 @@ export function HaloCaseStudy() {
                       <LensDrift text="Presentation of the general task flow created post iteration stages to ensure efficient navigation throughout the experience." />
                     </p>
                   </SceneCopy>
-                  <HaloTaskFlow />
+                  <SkipTaskFlow>
+                    <HaloTaskFlow />
+                  </SkipTaskFlow>
                 </div>
               </div>
             </Focus>
