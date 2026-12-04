@@ -449,7 +449,7 @@ export function ProductSCaseStudy() {
         className="pointer-events-none fixed inset-0"
         style={{ background: "#0b0c0e", opacity: dark ? 1 : 0, transition: "opacity 500ms ease", zIndex: 0 }}
       />
-      <EdgeGlyphs />
+      <EdgeGlyphs hidden={dark} />
       <SiteNav current="work" dark={dark} />
 
       <SectionFocusProvider>

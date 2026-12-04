@@ -29,7 +29,7 @@ function useViewport() {
   return size;
 }
 
-function Column({ side, count }: { side: "left" | "right"; count: number }) {
+function Column({ side, count, hidden }: { side: "left" | "right"; count: number; hidden: boolean }) {
   return (
     <div
       aria-hidden
@@ -43,6 +43,8 @@ function Column({ side, count }: { side: "left" | "right"; count: number }) {
         justifyContent: "center",
         boxSizing: "border-box",
         zIndex: 1,
+        opacity: hidden ? 0 : 1,
+        transition: "opacity 500ms ease",
       }}
     >
       {Array.from({ length: count }, (_, i) => (
@@ -65,15 +67,16 @@ function Column({ side, count }: { side: "left" | "right"; count: number }) {
   );
 }
 
-export function EdgeGlyphs() {
+/** `hidden` fades both columns out (e.g. while a page dissolves to its dark screen). */
+export function EdgeGlyphs({ hidden = false }: { hidden?: boolean }) {
   const { w, h } = useViewport();
   if (w < MIN_WIDTH) return null;
   // As many glyphs as fit between the nav and the bottom of the window (16 in the 998px-tall Figma column).
   const count = Math.max(1, Math.floor((h - NAV_H - 2 * PAD) / SIZE));
   return (
     <>
-      <Column side="left" count={count} />
-      <Column side="right" count={count} />
+      <Column side="left" count={count} hidden={hidden} />
+      <Column side="right" count={count} hidden={hidden} />
     </>
   );
 }
