@@ -270,6 +270,27 @@ function MeetMarcusStage({ t }: { t: number }) {
           {caption}
         </p>
       </div>
+
+      {/* Tells the reader the section is not finished: the information about Marcus appears as they keep scrolling.
+          The space is always kept so nothing shifts when it fades out at the last step. */}
+      <div
+        aria-hidden
+        className={`flex items-center justify-center ${mobile ? "flex-row" : "flex-col"}`}
+        // on a phone the stage already fills the screen, so the hint is a single short row that sits in the caption's spare line (the longest caption leaves one free)
+        style={{ height: mobile ? 22 : 44, marginTop: mobile ? -20 : 0, gap: mobile ? 6 : 2, opacity: t < 4.4 ? 1 : 0, transition: "opacity 400ms ease", pointerEvents: "none" }}
+      >
+        <style>{`
+          @keyframes meet-marcus-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+          .meet-marcus-nudge { animation: meet-marcus-nudge 1.6s ease-in-out infinite; }
+          @media (prefers-reduced-motion: reduce) { .meet-marcus-nudge { animation: none; } }
+        `}</style>
+        <span style={{ fontFamily: SANS, fontWeight: 500, fontSize: "var(--fs-sec, 14px)", lineHeight: "var(--lh-sec, 20px)", color: INK, opacity: 0.6 }}>
+          Keep scrolling
+        </span>
+        <svg className="meet-marcus-nudge" width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ color: FOREST }}>
+          <path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </div>
     </div>
   );
 }
