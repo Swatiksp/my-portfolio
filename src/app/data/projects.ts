@@ -24,7 +24,7 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     id: 0,
-    slug: "project-s",
+    slug: "spectrim",
     title: "SpecTrim",
     desc: "SpecTrim catches missing context before an AI agent writes code.",
     tags: ["Agentic AI", "Developer tools", "Service design", "Specification-driven development"],

@@ -6,7 +6,7 @@ import { GearsIcon } from "./GearsIcon";
 import { TypeIn } from "./TypeIn";
 import { PrismCraftCard } from "./PrismCraftCard";
 import { HaloCraftCard } from "./HaloCraftCard";
-import { ProjectSCraftCard } from "./ProjectSCraftCard";
+import { SpecTrimCraftCard } from "./SpecTrimCraftCard";
 import { ThesisCraftCard } from "./ThesisCraftCard";
 import { ShowcaseCraftCard } from "./ShowcaseCraftCard";
 
@@ -291,8 +291,8 @@ export function MobileWork({
 const CraftFor = ({ slug }: { slug: string }) =>
   slug === "prism" ? (
     <PrismCraftCard />
-  ) : slug === "project-s" ? (
-    <ProjectSCraftCard />
+  ) : slug === "spectrim" ? (
+    <SpecTrimCraftCard />
   ) : slug === "thesis" ? (
     <ThesisCraftCard />
   ) : slug === "microsoft-showcase" ? (

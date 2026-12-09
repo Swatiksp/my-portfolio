@@ -30,7 +30,9 @@ export const router = createBrowserRouter([
       { path: "about", lazy: page(() => import("./pages/AboutPage"), "AboutPage") },
       { path: "projects/prism", lazy: page(() => import("./pages/PrismCaseStudy"), "PrismCaseStudy") },
       { path: "projects/halo-conversations", lazy: page(() => import("./pages/HaloCaseStudy"), "HaloCaseStudy") },
-      { path: "projects/project-s", lazy: page(() => import("./pages/ProductSCaseStudy"), "ProductSCaseStudy") },
+      { path: "projects/spectrim", lazy: page(() => import("./pages/SpecTrimCaseStudy"), "SpecTrimCaseStudy") },
+      // The case study used to live at /projects/project-s: keep old links working.
+      { path: "projects/project-s", loader: () => redirect("/projects/spectrim") },
       // Case studies still being written: not openable, straight back to the homepage.
       { path: "projects/thesis", loader: () => redirect("/") },
       { path: "projects/microsoft-showcase", loader: () => redirect("/") },

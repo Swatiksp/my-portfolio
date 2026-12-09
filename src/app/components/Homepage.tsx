@@ -23,14 +23,14 @@ import { FrostBitmap, useFrostBitmaps } from "../lib/frostBitmaps";
 import { GlyphCursorTrail } from "./GlyphCursorTrail";
 import { PrismCraftCard } from "./PrismCraftCard";
 import { HaloCraftCard } from "./HaloCraftCard";
-import { ProjectSCraftCard } from "./ProjectSCraftCard";
+import { SpecTrimCraftCard } from "./SpecTrimCraftCard";
 import { ThesisCraftCard } from "./ThesisCraftCard";
 import { ShowcaseCraftCard } from "./ShowcaseCraftCard";
 import { MobileHomepage } from "./MobileHome";
 import { useIsMobile } from "../lib/useIsMobile";
 
 /* ───────────────────────── Design tokens (from Figma "Homepage") ───────────────────────── */
-const CRAFT_SLUGS = new Set(["prism", "halo-conversations", "project-s", "thesis", "microsoft-showcase"]);
+const CRAFT_SLUGS = new Set(["prism", "halo-conversations", "spectrim", "thesis", "microsoft-showcase"]);
 const COLORS = {
   forest: "#1f3d2b",
   cream: "#fbf6ec",
@@ -509,8 +509,8 @@ function Card({
               >
                 {project.slug === "prism" ? (
                   <PrismCraftCard />
-                ) : project.slug === "project-s" ? (
-                  <ProjectSCraftCard />
+                ) : project.slug === "spectrim" ? (
+                  <SpecTrimCraftCard />
                 ) : project.slug === "thesis" ? (
                   <ThesisCraftCard />
                 ) : project.slug === "microsoft-showcase" ? (

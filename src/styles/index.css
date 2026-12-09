@@ -20,6 +20,7 @@
   --ink-55: rgba(0, 0, 0, 0.55);
   --rule-14: rgba(0, 0, 0, 0.14);
   --glyph: #f2ddcc;
+  --glyph-hot: #e2b999; /* what an interactive edge glyph warms toward as the cursor nears */
   --bar: #133e2b;
   --card: #ffffff;
   --track: rgba(31, 61, 43, 0.16);
@@ -44,6 +45,7 @@ html[data-theme="dark"] {
   --ink-55: rgba(255, 255, 255, 0.62);
   --rule-14: rgba(255, 255, 255, 0.18);
   --glyph: #2b241d;
+  --glyph-hot: #5a4836;
   --bar: #9ad4b1;
   --card: #15161a;
   --track: rgba(255, 255, 255, 0.18);

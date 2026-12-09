@@ -45,7 +45,7 @@ export function SectionProgressBar({
   dark?: boolean;
 }) {
   const { dark: siteDark } = useTheme();
-  const dark = darkProp || siteDark; // the page may turn the bar dark itself (Project S); site dark mode does too
+  const dark = darkProp || siteDark; // the page may turn the bar dark itself (SpecTrim); site dark mode does too
   const segRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const rowRef = useRef<HTMLDivElement>(null);
   const [fill, setFill] = useState<{ left: number; width: number } | null>(null);

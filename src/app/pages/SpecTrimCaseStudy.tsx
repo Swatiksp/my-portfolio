@@ -387,7 +387,7 @@ const PROGRESS_SECTIONS: { label: string; short: string; group: "story" | "resea
   { label: "Testing", short: "Testing", group: "research", focus: [11, 12] },
 ];
 
-function ProductSProgressBar({ dark }: { dark: boolean }) {
+function SpecTrimProgressBar({ dark }: { dark: boolean }) {
   const { focused, focusOn } = useContext(FocusCtx);
   const active = Math.max(0, PROGRESS_SECTIONS.findIndex((s) => s.focus.includes(focused)));
 
@@ -416,8 +416,8 @@ function ProductSProgressBar({ dark }: { dark: boolean }) {
 
 const HERO_DESC = "SpecTrim catches missing context before an AI agent writes code.";
 
-export function ProductSCaseStudy() {
-  const tags = PROJECTS.find((p) => p.slug === "project-s")?.tags ?? [];
+export function SpecTrimCaseStudy() {
+  const tags = PROJECTS.find((p) => p.slug === "spectrim")?.tags ?? [];
 
   // The concept section dissolves the whole screen to dark and back. The fixed nav and section
   // bar follow, so everything reads as dark mode while the section is the main thing on screen.
@@ -449,7 +449,7 @@ export function ProductSCaseStudy() {
         className="pointer-events-none fixed inset-0"
         style={{ background: "#0b0c0e", opacity: dark ? 1 : 0, transition: "opacity 500ms ease", zIndex: 0 }}
       />
-      <EdgeGlyphs hidden={dark} />
+      <EdgeGlyphs hidden={dark} interactive />
       <SiteNav current="work" dark={dark} />
 
       <SectionFocusProvider>
@@ -847,7 +847,7 @@ export function ProductSCaseStudy() {
             </Focus>
           </section>
         </motion.main>
-        <ProductSProgressBar dark={dark} />
+        <SpecTrimProgressBar dark={dark} />
       </SectionFocusProvider>
       <SiteFooter />
     </div>

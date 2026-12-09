@@ -3,7 +3,7 @@ import shot from "@/assets/craft-poster/s-shot.webp";
 import { SpecTer } from "./SpecTer";
 import { CraftPosterCard } from "./CraftPosterCard";
 
-export function ProjectSCraftCard() {
+export function SpecTrimCraftCard() {
   return (
     <CraftPosterCard
       variant="s"
