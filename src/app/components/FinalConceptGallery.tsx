@@ -272,7 +272,7 @@ export function FinalConceptGallery() {
           <div>
             <p
               className="m-0"
-              style={{ fontFamily: SANS, fontWeight: 600, fontSize: "var(--fs-label, 11px)", lineHeight: "var(--lh-label, 16px)", letterSpacing: "1.1px", textTransform: "uppercase", color: FOREST }}
+              style={{ fontFamily: SANS, fontWeight: 600, fontSize: "var(--fs-sec, 13px)", lineHeight: "var(--lh-sec, 20px)", color: FOREST }}
             >
               Screen {active + 1} of {n}
             </p>

@@ -140,7 +140,7 @@ export function ProjectDetail() {
               <div key={phase}>
                 <h3
                   className="m-0 mb-[12px]"
-                  style={{ fontFamily: "'Archivo', sans-serif", fontWeight: 600, fontSize: "14px", letterSpacing: "0.08em", textTransform: "uppercase" }}
+                  style={{ fontFamily: "'Archivo', sans-serif", fontWeight: 600, fontSize: "14px", letterSpacing: 0 }}
                 >
                   {phase}
                 </h3>

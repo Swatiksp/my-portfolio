@@ -104,7 +104,6 @@ export function IdeasDevelopedCards() {
               fontWeight: 700,
               fontSize: 18,
               lineHeight: "16px",
-              textTransform: "uppercase",
               color: "rgba(var(--ink-rgb),var(--muted-a, 0.42))",
             }}
           >

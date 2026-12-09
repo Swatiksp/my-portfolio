@@ -266,8 +266,7 @@ export function HaloHifiStages() {
                           fontWeight: 600,
                           fontSize: "var(--fs-label, 12px)",
                           lineHeight: "var(--lh-label, 16px)",
-                          letterSpacing: "1.44px",
-                          textTransform: "uppercase",
+                          letterSpacing: 0,
                           color: FOREST,
                         }}
                       >

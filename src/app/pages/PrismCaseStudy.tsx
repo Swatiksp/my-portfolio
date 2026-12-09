@@ -47,18 +47,16 @@ const T = {
     fontWeight: 600,
     fontSize: "var(--fs-label, 12px)",
     lineHeight: "var(--lh-label, 16px)",
-    letterSpacing: "1.44px",
-    textTransform: "uppercase",
+    letterSpacing: 0,
     color: C.forest,
   },
   heading1: { fontFamily: "'Newsreader', 'Iowan Old Style', Georgia, serif", fontWeight: 400, fontSize: "var(--fs-h1, 42px)", lineHeight: "var(--lh-h1, 48px)", letterSpacing: "-0.02em", color: C.ink },
   metaLabel: {
     fontFamily: SANS,
     fontWeight: 600,
-    fontSize: "var(--fs-label, 12px)",
-    lineHeight: "var(--lh-label, 16px)",
-    letterSpacing: "1.2px",
-    textTransform: "uppercase",
+    fontSize: "var(--fs-sec, 14px)",
+    lineHeight: "var(--lh-sec, 20px)",
+    letterSpacing: 0,
     color: "rgba(var(--ink-rgb),var(--muted-a, 0.42))",
   },
   storyMetaLabel: {
@@ -66,8 +64,7 @@ const T = {
     fontWeight: 500,
     fontSize: "var(--fs-body, 18px)",
     lineHeight: "var(--lh-body, 16px)",
-    letterSpacing: "1.2px",
-    textTransform: "uppercase",
+    letterSpacing: 0,
     color: "rgba(var(--ink-rgb),var(--muted-a, 0.42))",
   },
   metaValue: { fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-sec, 16px)", lineHeight: "var(--lh-sec, 22px)", color: C.ink },
@@ -310,10 +307,9 @@ function EvidencePanel({ painPoint, compact = false }: { painPoint: PainPoint; c
                   style={{
                     fontFamily: SANS,
                     fontWeight: 600,
-                    fontSize: compact ? "var(--fs-sec, 13px)" : "var(--fs-label, 11px)",
-                    lineHeight: compact ? "var(--lh-sec, 20px)" : "var(--lh-label, 16px)",
-                    letterSpacing: compact ? 0 : "1.1px",
-                    textTransform: compact ? "none" : "uppercase",
+                    fontSize: "var(--fs-sec, 13px)",
+                    lineHeight: "var(--lh-sec, 20px)",
+                    letterSpacing: 0,
                     color: compact ? "rgba(0,0,0,0.6)" : "#000000",
                   }}
                 >
@@ -619,12 +615,9 @@ export function PrismCaseStudy() {
 
         {/* ── Research divider ── */}
         <Focus as="section" index={7} className="flex flex-col items-center w-full text-center mleft" style={{ gap: 20 }}>
-          <p className="m-0" style={T.eyebrow}>
-            <LensDrift text="Optional reading" />
-          </p>
           <H1>The research behind this</H1>
           <P style={{ lineHeight: "var(--lh-body, 28px)", maxWidth: 570 }}>
-            The days we mapped, the pains we chose, the critiques that changed the work, and the calls that were mine.
+            Optional reading: the days we mapped, the pains we chose, the critiques that changed the work, and the calls that were mine.
           </P>
         </Focus>
 

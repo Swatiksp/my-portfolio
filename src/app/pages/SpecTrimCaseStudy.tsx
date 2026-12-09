@@ -16,19 +16,18 @@ import { SddLifecycleCompare } from "../components/SddLifecycleCompare";
 import { ConceptScrollStory } from "../components/ConceptScrollStory";
 import { ScreensGallery } from "../components/ScreensGallery";
 import { PainClusters } from "../components/ResearchStory";
-import stakeholderMap from "@/assets/research/stakeholder-map.webp";
-import stakeholderMapSvg from "@/assets/research/stakeholder-map.svg";
-import ecosystemMapSvg from "@/assets/research/ecosystem-map.svg";
-import journeyMapSvg from "@/assets/research/journey-map.svg";
 import userFlowSvg from "@/assets/research/user-flow.svg";
-import ecosystemMap from "@/assets/research/ecosystem-map.webp";
-import journeyMap from "@/assets/research/journey-map.webp";
 import lifecycle from "@/assets/research/lifecycle.png";
 import userFlow from "@/assets/research/user-flow.webp";
 import { ExpandableImage } from "../components/ExpandableImage";
 import { MindMapTour } from "../components/MindMapTour";
+import { EcosystemTour, JourneyTour, StakeholderTour } from "../components/mapTours";
 import { ProblemDeck } from "../components/ProblemDeck";
 import { VersionPreview } from "../components/VersionPreview";
+import { PhotoGallery } from "../components/PhotoGallery";
+import { ReportButton, QuestionsButton, ScenariosButton, type TestQuestion, type TestScenario } from "../components/ReportViewer";
+import report1 from "@/assets/user-test/report-1.webp";
+import report2 from "@/assets/user-test/report-2.webp";
 import v1a from "@/assets/versions/v1-1-spec-input.png";
 import v1b from "@/assets/versions/v1-2-compiler-result.png";
 import v1c from "@/assets/versions/v1-3-review-plan.png";
@@ -39,6 +38,20 @@ import v2b from "@/assets/versions/v2-8b-goals-context.png";
 import v2c from "@/assets/versions/v2-8c-edge-cases.png";
 import v2d from "@/assets/versions/v2-8d-decisions-assumptions.png";
 import v2e from "@/assets/versions/v2-8e-plan-approved.png";
+import sym1 from "@/assets/symposium/01.webp";
+import sym2 from "@/assets/symposium/02.webp";
+import sym3 from "@/assets/symposium/03.webp";
+import sym4 from "@/assets/symposium/04.webp";
+import sym5 from "@/assets/symposium/05.webp";
+import sym6 from "@/assets/symposium/06.webp";
+import sym8 from "@/assets/symposium/08.webp";
+import sym9 from "@/assets/symposium/09.webp";
+import sym10 from "@/assets/symposium/10.webp";
+import ut1 from "@/assets/user-test/01-enter-the-spec.webp";
+import ut2 from "@/assets/user-test/02-spec-map.webp";
+import ut3 from "@/assets/user-test/03-part-goals-and-context.webp";
+import ut4 from "@/assets/user-test/04-part-acceptance-criteria.webp";
+import ut5 from "@/assets/user-test/05-spec-map-export-to-copilot.webp";
 
 
 const C = {
@@ -64,18 +77,16 @@ const T = {
     fontWeight: 600,
     fontSize: "var(--fs-label, 12px)",
     lineHeight: "var(--lh-label, 16px)",
-    letterSpacing: "1.44px",
-    textTransform: "uppercase",
+    letterSpacing: 0,
     color: C.forest,
   },
   heading1: { fontFamily: "'Newsreader', 'Iowan Old Style', Georgia, serif", fontWeight: 400, fontSize: "var(--fs-h1, 42px)", lineHeight: "var(--lh-h1, 48px)", letterSpacing: "-0.02em", color: C.ink },
   metaLabel: {
     fontFamily: SANS,
     fontWeight: 600,
-    fontSize: "var(--fs-label, 12px)",
-    lineHeight: "var(--lh-label, 16px)",
-    letterSpacing: "1.2px",
-    textTransform: "uppercase",
+    fontSize: "var(--fs-sec, 14px)",
+    lineHeight: "var(--lh-sec, 20px)",
+    letterSpacing: 0,
     color: "rgba(var(--ink-rgb),var(--muted-a, 0.42))",
   },
   storyMetaLabel: {
@@ -83,8 +94,7 @@ const T = {
     fontWeight: 500,
     fontSize: "var(--fs-body, 18px)",
     lineHeight: "var(--lh-body, 16px)",
-    letterSpacing: "1.2px",
-    textTransform: "uppercase",
+    letterSpacing: 0,
     color: "rgba(var(--ink-rgb),var(--muted-a, 0.42))",
   },
   metaValue: { fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-sec, 16px)", lineHeight: "var(--lh-sec, 22px)", color: C.ink },
@@ -101,8 +111,12 @@ const T = {
   intro: { fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 28px)", color: C.ink },
 } satisfies Record<string, CSSProperties>;
 
-const MapBlock = ({ title, paragraphs, children }: { title: string; paragraphs: string[]; children: ReactNode }) => (
-  <div className="flex flex-col items-center w-full" style={{ gap: 20 }}>
+const MapBlock = ({ title, paragraphs, children, subgrid }: { title: string; paragraphs: string[]; children: ReactNode; subgrid?: boolean }) => (
+  <div
+    className={subgrid ? "w-full max-md:mb-10" : "flex flex-col items-center w-full"}
+    // two blocks side by side share their rows, so both pictures start at the same height whatever the text above them
+    style={subgrid ? { display: "grid", gridRow: "span 2", gridTemplateRows: "subgrid", rowGap: 20, justifyItems: "center" } : { gap: 20 }}
+  >
     <div className="flex flex-col items-center" style={{ gap: 12, maxWidth: 570 }}>
       <h3 className="m-0" style={{ fontFamily: "'Newsreader', 'Iowan Old Style', Georgia, serif", fontWeight: 400, fontSize: "var(--fs-h1, 34px)", lineHeight: "var(--lh-h1, 40px)", letterSpacing: "-0.02em", color: C.ink }}>
         {revealText(title)}
@@ -336,10 +350,99 @@ const FINDING_STEPS = [
   "Short prompts let agents guess. Exhaustive prompts take too long to write, so agents make unauthorized decisions in the gaps.",
 ];
 
-const VALIDATION_STEPS = [
-  "Test 1: two participants on the spec map. What they found hard, and what I changed because of it.",
-  "Test 2: three people on the redesign. My professor as a stakeholder, then two classmates, with the results of each task.",
-  "What changed the direction. The changes from testing that led to the final screens, shown before and after.",
+const LOREM_SHORT = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
+const LOREM_LONG =
+  "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.";
+
+// The tasks and follow-up questions from the in-class test (Stage 2).
+const CLASS_TEST_QUESTIONS: TestQuestion[] = [
+  {
+    task: "Pick one must-review item. How could you tell your attention was needed there?",
+    looksFor: "The user finds which item to review, and understands what marks it as must review.",
+    followUps: ["How easy or difficult was it to find the must-review item? Elaborate."],
+  },
+  {
+    task: "Imagine you want to view the spec. How do you do that?",
+    looksFor: "The user sees the spec window in the middle, hovers over it and clicks Open spec.",
+    followUps: [
+      "Could you tell that the source of the spec is contained in the middle?",
+      "What did you expect to see inside that section? Did you find it?",
+    ],
+  },
+  {
+    task: "Say you want to skim the review and get straight to the issues that must be approved before exporting.",
+    looksFor: "The user finds the must-review button in the right nav bar.",
+    followUps: [
+      "Were there any points of confusion here?",
+      "Did it feel obvious when you found this button?",
+      "The AI flags parts of your spec, but it also found parts that were good to go. How confident does that make you feel?",
+    ],
+  },
+];
+
+// The two scenarios from the symposium, as they are written on the live prototype's test page.
+const SYMPOSIUM_SCENARIOS: TestScenario[] = [
+  {
+    title: "Sign-in for an existing app",
+    summary: "You are adding sign-in to the Repair Tracker mobile app. Check the spec before an agent builds it.",
+    tasks: [
+      "Open an item that blocks export.",
+      "Read the AI’s reasoning. If you disagree, reject it.",
+      "Reply to the AI and say why.",
+      "Read its new answer. Approve it when you are happy.",
+    ],
+  },
+  {
+    title: "Understand the review list",
+    summary: "You have a spec with several items to check. See how the review list sorts them.",
+    tasks: [
+      "Find the Review list on the spec map.",
+      "Look at To approve, then Review later. Tell me what you think each one means.",
+      "Find Decided by rule. Tell me what you think it means.",
+      "Open an item there. Tell me whether it looks right, and why.",
+    ],
+  },
+];
+
+// The three rounds of testing. Stage 1 is from the two usability test reports; stage 2 is the in-class test; stage 3 is still placeholder copy until the real results go in.
+const TEST_STAGES: { stage: string; context: string; title: string; paragraphs: string[]; reports?: { title: string; src: string }[]; questions?: TestQuestion[]; scenarios?: TestScenario[] }[] = [
+  {
+    stage: "Stage 1",
+    context: "Before the high-fidelity screens",
+    title: "Two participants",
+    paragraphs: [
+      "Before I built the high-fidelity screens, I tested a clickable Figma prototype with two engineers, one session each on Zoom.",
+      "Both read the colour map correctly. Both had trouble working out what was what, partly because the prototype was low fidelity.",
+      "I asked them to rate “I would trust a spec that came out of this tool.” One gave 4 out of 5, the other gave 2.",
+      "One said they would not use it. The screens made it hard to tell what the tool was giving them.",
+    ],
+    reports: [
+      { title: "Test report 1", src: report1 },
+      { title: "Test report 2", src: report2 },
+    ],
+  },
+  {
+    stage: "Stage 2",
+    context: "Revalidating the high-fidelity screens",
+    title: "In-class testing",
+    paragraphs: [
+      "I built the high-fidelity screens right after Stage 1. In Stage 2, I tested them in class to check the work I did after the first test.",
+      "Four people tested the new interface: Willow, Dia, Tushita and David. All four completed the tasks, a 100% success rate.",
+      "The feedback was minor. David suggested a larger font size. I also fixed a prototype bug where a task item needed two clicks to open.",
+    ],
+    questions: CLASS_TEST_QUESTIONS,
+  },
+  {
+    stage: "Stage 3",
+    context: "The final version, at the symposium on November 23",
+    title: "Twelve stakeholders",
+    paragraphs: [
+      "Twelve stakeholders from one technology company came to the critique: engineers at every level, from junior developers to principal engineers, plus data analysts and scientists.",
+      "They tested the final version at my table. Two people shared each monitor and thought out loud while I stayed quiet and watched. I gave them two scenarios, each with its own tasks, took notes on how they exported the spec, and recorded their feedback.",
+      "Many said it was the first time they had seen the anatomy of a specification. They told me to take the work further.",
+    ],
+    scenarios: SYMPOSIUM_SCENARIOS,
+  },
 ];
 
 const IDEAS = [
@@ -365,12 +468,36 @@ const VERSION_1 = [
   { src: v1e, label: "7 · Node view" },
 ];
 
+// The screens I made after the first user test: the spec map with a part opened beside it.
 const VERSION_2 = [
   { src: v2a, label: "8 · Spec map" },
   { src: v2b, label: "8b · Side open · Goals & Context" },
   { src: v2c, label: "8c · Side open · Edge Cases" },
   { src: v2d, label: "8d · Side open · Decisions & Assumptions" },
   { src: v2e, label: "8e · Spec map, plan approved" },
+];
+
+// The five screens from the first user test (Figma: "Screens used in 1st user test"). The last one is the spec map with the
+// export preview opened on top of it.
+const USER_TEST_SCREENS = [
+  { src: ut1, label: "01 · Enter the spec" },
+  { src: ut2, label: "02 · Spec map" },
+  { src: ut3, label: "03 · Part · Goals & Context" },
+  { src: ut4, label: "04 · Part · Acceptance Criteria & Verification" },
+  { src: ut5, label: "05 · Spec map, with the export to Copilot open" },
+];
+
+// Photos from the final symposium, in the order they show. Photo 7 is left out.
+const SYMPOSIUM_PHOTOS = [
+  { src: sym6, alt: "A photo from the final symposium", w: 2000, h: 1500 },
+  { src: sym5, alt: "A photo from the final symposium", w: 2000, h: 1500 },
+  { src: sym1, alt: "A photo from the final symposium", w: 1500, h: 2000 },
+  { src: sym3, alt: "A photo from the final symposium", w: 1500, h: 2000 },
+  { src: sym2, alt: "A photo from the final symposium", w: 1500, h: 2000 },
+  { src: sym8, alt: "A photo from the final symposium", w: 2000, h: 2000 },
+  { src: sym9, alt: "A photo from the final symposium", w: 2000, h: 1500 },
+  { src: sym10, alt: "A photo from the final symposium", w: 2000, h: 1500 },
+  { src: sym4, alt: "A photo from the final symposium", w: 2000, h: 1500 },
 ];
 
 const PROGRESS_SECTIONS: { label: string; short: string; group: "story" | "research"; focus: number[] }[] = [
@@ -380,7 +507,7 @@ const PROGRESS_SECTIONS: { label: string; short: string; group: "story" | "resea
   { label: "What I found", short: "Found", group: "story", focus: [3] },
   { label: "What I developed", short: "Made", group: "story", focus: [4] },
   { label: "Screens", short: "Screens", group: "story", focus: [5] },
-  { label: "Where it stands", short: "Now", group: "story", focus: [6] },
+  { label: "Final symposium and conclusion", short: "Conclusion", group: "story", focus: [6] },
   { label: "Research", short: "Research", group: "research", focus: [7, 8] },
   { label: "Ideas", short: "Ideas", group: "research", focus: [9] },
   { label: "Approach", short: "Approach", group: "research", focus: [10] },
@@ -422,6 +549,7 @@ export function SpecTrimCaseStudy() {
   // The concept section dissolves the whole screen to dark and back. The fixed nav and section
   // bar follow, so everything reads as dark mode while the section is the main thing on screen.
   const [dark, setDark] = useState(false);
+  const [ecoDone, setEcoDone] = useState(false);
   useEffect(() => {
     const check = () => {
       const band = document.querySelector<HTMLElement>('[data-focus-section="5"]');
@@ -664,20 +792,30 @@ export function SpecTrimCaseStudy() {
             </Focus>
 
             <Focus as="section" index={6} className="flex flex-col items-center w-full text-center" style={{ gap: 20 }}>
-              <H1>Where it stands</H1>
-              <P style={{ lineHeight: "var(--lh-body, 28px)", maxWidth: 570 }}>
-                This is an ongoing project. My user testing is not finished, and I present it to the sponsor's stakeholders at a
-                symposium with NC State on November 23.
-              </P>
+              <H1>Final symposium and conclusion</H1>
+              <div className="flex flex-col items-center" style={{ gap: 20, maxWidth: 640 }}>
+                <P style={{ lineHeight: "var(--lh-body, 28px)" }}>
+                  I built a full interactive presentation that stakeholders could use themselves. At my table, two monitors let them go
+                  through it. Each presentation had two scenarios, and each scenario had its own set of tasks.
+                </P>
+                <P style={{ lineHeight: "var(--lh-body, 28px)" }}>
+                  I took notes on how they did and ran the user test right there. The feedback was great. Many said it was the first
+                  time they had seen the anatomy of a specification.
+                </P>
+                <P style={{ lineHeight: "var(--lh-body, 28px)" }}>
+                  They told me to take this work further, and even to build it into a full tool and launch it on my own. They loved
+                  seeing what a specification could look like.
+                </P>
+              </div>
+              <div className="w-full" style={{ maxWidth: 880, marginTop: 20 }}>
+                <PhotoGallery photos={SYMPOSIUM_PHOTOS} label="Photos from the final symposium" />
+              </div>
             </Focus>
           </div>
 
           <Focus as="section" index={7} className="flex flex-col items-center w-full text-center" style={{ gap: 20 }}>
-            <p className="m-0" style={T.eyebrow}>
-              <LensDrift text="Optional reading" />
-            </p>
             <H1>How I got from the brief to these screens</H1>
-            <P style={{ lineHeight: "var(--lh-body, 28px)", maxWidth: 570 }}>The research, the maps, the flows, and the tests so far.</P>
+            <P style={{ lineHeight: "var(--lh-body, 28px)", maxWidth: 570 }}>Optional reading: the research, the maps, the flows, and the tests so far.</P>
           </Focus>
 
           <section className="case-gap flex flex-col w-full" style={{ gap: 200 }}>
@@ -720,24 +858,26 @@ export function SpecTrimCaseStudy() {
                   "Mapped the actions, needs, pain points and gain points of a senior software engineer’s workflow.",
                 ]}
               >
-                <ExpandableImage src={journeyMap} svgSrc={journeyMapSvg} alt="User journey map: The Conductor" width={3446} height={4096} />
+                <JourneyTour />
               </MapBlock>
-              <div className="grid w-full max-md:grid-cols-1" style={{ gridTemplateColumns: "1fr 1fr", gap: 40, alignItems: "start" }}>
+              <div className="grid w-full max-md:grid-cols-1" style={{ gridTemplateColumns: "1fr 1fr", gridTemplateRows: "auto auto", columnGap: 40, rowGap: 0 }}>
                 <MapBlock
+                  subgrid
                   title="Ecosystem map"
                   paragraphs={[
                     "Showed the tools, people, processes and props around each stage of specification-driven development, and where my idea sits in that lifecycle.",
                   ]}
                 >
-                  <ExpandableImage src={ecosystemMap} svgSrc={ecosystemMapSvg} alt="Ecosystem map" width={3498} height={4096} />
+                  <EcosystemTour onDone={() => setEcoDone(true)} />
                 </MapBlock>
                 <MapBlock
+                  subgrid
                   title="Stakeholder map"
                   paragraphs={[
                     "Showed why I focused on senior engineers: they run spec development, while principals hand it down and juniors don’t call the shots.",
                   ]}
                 >
-                  <ExpandableImage src={stakeholderMap} svgSrc={stakeholderMapSvg} alt="Stakeholder map" width={2240} height={3226} />
+                  <StakeholderTour ready={ecoDone} />
                 </MapBlock>
               </div>
               <P style={{ lineHeight: "var(--lh-body, 28px)", maxWidth: 570 }}>
@@ -779,13 +919,16 @@ export function SpecTrimCaseStudy() {
               />
 
               <div className="flex flex-col items-center" style={{ gap: 20, maxWidth: 570 }}>
-                <H2>From version 1 to version 2.</H2>
+                <H2>From version 1 to the version I tested, and after.</H2>
                 <P style={{ lineHeight: "var(--lh-body, 28px)" }}>
                   The first iteration of the interface showed the process one step at a time. This process was deemed too jarring.
                 </P>
                 <P style={{ lineHeight: "var(--lh-body, 28px)" }}>
                   This led me to creating the spec map. The spec map viewed the whole spec in one place and made visible everything
-                  that the spec contained.
+                  that the spec contained. These are the five screens I used in my first user test.
+                </P>
+                <P style={{ lineHeight: "var(--lh-body, 28px)" }}>
+                  After the test, I made a new set of screens.
                 </P>
               </div>
               <div className="grid w-full max-md:grid-cols-1" style={{ gridTemplateColumns: "1fr 1fr", gap: 20, alignItems: "start" }}>
@@ -793,55 +936,83 @@ export function SpecTrimCaseStudy() {
                   title="Version 1: the core flow"
                   caption="Version 1: the core flow"
                   screens={VERSION_1}
-                  thumbIndex={1}
-                />
-                <VersionPreview
-                  title="Version 2: the spec map"
-                  caption="Version 2: the spec map idea"
-                  screens={VERSION_2}
                   thumbIndex={0}
                 />
+                <VersionPreview
+                  title="The version I tested"
+                  caption="The version I tested: five screens from the first user test"
+                  screens={USER_TEST_SCREENS}
+                  thumbIndex={0}
+                />
+                <div className="md:col-span-2 md:w-[calc(50%-10px)] md:justify-self-center w-full">
+                  <VersionPreview
+                    title="The screens after the test"
+                    caption="The screens I created after the test"
+                    screens={VERSION_2}
+                    thumbIndex={0}
+                  />
+                </div>
               </div>
             </Focus>
 
-            <Focus as="section" index={11} className="w-full">
-              <ProblemLikeScene
-                left={
-                  <SceneCopy>
-                    <H1>
-                      <LensDrift text="Validating through iteration" />
-                    </H1>
-                    <p className="m-0" style={{ ...T.body, lineHeight: "var(--lh-body, 28px)", fontWeight: 700 }}>
-                      <LensDrift text="This section is still being written." />
-                    </p>
-                    <p className="m-0" style={{ ...T.body, lineHeight: "var(--lh-body, 28px)" }}>
-                      <LensDrift text="My user testing is not finished. I present the work to the sponsor's stakeholders at a symposium with NC State on November 23, and I will add the results here after that." />
-                    </p>
-                  </SceneCopy>
-                }
-                count={VALIDATION_STEPS.length}
-                renderStep={(i, active) => (
-                  <SceneStep n={i + 1} active={active}>
-                    <P style={{ fontWeight: active ? 700 : 400, color: "inherit", lineHeight: "var(--lh-body, 28px)" }}>
-                      <LensDrift text={VALIDATION_STEPS[i]} />
-                    </P>
-                  </SceneStep>
-                )}
-              />
+            <Focus as="section" index={11} className="flex flex-col items-center w-full" style={{ gap: 56 }}>
+              <div className="flex flex-col items-center text-center" style={{ gap: 20, maxWidth: 640 }}>
+                <H1>Validating through iteration</H1>
+                <P style={{ lineHeight: "var(--lh-body, 28px)" }}>
+                  I tested SpecTrim in three stages, and each stage changed what I built next. {LOREM_SHORT}
+                </P>
+              </div>
+              <div className="flex flex-col w-full" style={{ maxWidth: 960 }}>
+                {TEST_STAGES.map((st, i) => (
+                  <div
+                    key={st.stage}
+                    className="flex flex-wrap"
+                    style={{ gap: "16px 56px", padding: "40px 0", borderTop: `1px solid ${C.line}`, borderBottom: i === TEST_STAGES.length - 1 ? `1px solid ${C.line}` : undefined }}
+                  >
+                    <div className="flex flex-col" style={{ flex: "0 0 220px", gap: 4 }}>
+                      <p className="m-0" style={{ ...T.body, fontWeight: 600, color: C.forest }}>{st.stage}</p>
+                      <p className="m-0" style={T.muted}>{st.context}</p>
+                    </div>
+                    <div className="flex flex-col min-w-0" style={{ flex: "1 1 360px", gap: 20 }}>
+                      <H2>{st.title}</H2>
+                      {st.paragraphs.map((t, k) => (
+                        <P key={k} style={{ lineHeight: "var(--lh-body, 28px)" }}>{t}</P>
+                      ))}
+                      {st.questions && <QuestionsButton title="The questions I asked" questions={st.questions} />}
+                      {st.scenarios && <ScenariosButton title="The tasks I gave them" scenarios={st.scenarios} />}
+                      {st.reports && (
+                        <div className="flex flex-col" style={{ gap: 12 }}>
+                          {st.reports.map((r) => (
+                            <ReportButton key={r.title} title={r.title} src={r.src} width={1920} height={4090} />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </Focus>
 
             <Focus as="section" index={12} className="flex flex-col items-center w-full text-center" style={{ gap: 20 }}>
               <H1>Reflection</H1>
-              <div className="flex flex-col items-center" style={{ gap: 20, maxWidth: 570 }}>
-                <P style={{ lineHeight: "var(--lh-body, 28px)" }}>
-                  I started without knowing what SDD was, and so far I have tested a prototype with five people.
+              <div className="flex flex-col items-center" style={{ gap: 20, maxWidth: 600 }}>
+                <P style={{ lineHeight: "var(--lh-body, 28px)", textWrap: "pretty" }}>
+                  My biggest takeaway is that we should take prompting and vibe coding much more seriously. We can build an exhaustive
+                  specification document first.
                 </P>
-                <P style={{ lineHeight: "var(--lh-body, 28px)" }}>
-                  The spec map and the blocking-versus-optional split are my design decisions, not findings from the interviews.
-                  A small sample shows that a problem exists, not how often.
+                <P style={{ lineHeight: "var(--lh-body, 28px)", textWrap: "pretty" }}>
+                  When I started, I kept wondering what a specification looks like. There is no real answer, and that gap is what I
+                  built for. Engineers know a spec should cover limits and scope, but it is never mapped out. You cannot see what is
+                  missing, or where.
                 </P>
-                <P style={{ lineHeight: "var(--lh-body, 28px)" }}>
-                  Parts of the flow are still simulated: the owner’s reply and the Copilot handoff.
+                <P style={{ lineHeight: "var(--lh-body, 28px)", textWrap: "pretty" }}>
+                  Specifications are nuanced. So how can we enter each section and still let a human decide what fits where, and how?
+                  That is the question I took forward.
+                </P>
+                <P style={{ lineHeight: "var(--lh-body, 28px)", textWrap: "pretty" }}>
+                  I loved reaching senior and principal engineers, hearing their pain points, and building a tool from them. I then
+                  showed it to a crowd from junior developers to principal engineers, plus data analysts and scientists. Their
+                  questions will help me design for engineers better.
                 </P>
               </div>
             </Focus>

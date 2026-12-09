@@ -202,7 +202,7 @@ function VersionStage({ slides, onComplete, geo }: { slides: readonly Slide[]; o
             style={
               geo.phone
                 ? { fontFamily: SANS, fontWeight: 600, fontSize: "var(--fs-sec, 13px)", lineHeight: "var(--lh-sec, 20px)", color: FOREST }
-                : { fontFamily: SANS, fontWeight: 600, fontSize: "var(--fs-label, 12px)", lineHeight: "var(--lh-label, 16px)", letterSpacing: "1.1px", textTransform: "uppercase", color: FOREST }
+                : { fontFamily: SANS, fontWeight: 600, fontSize: "var(--fs-sec, 13px)", lineHeight: "var(--lh-sec, 20px)", color: FOREST }
             }
           >
             {geo.phone ? "Lo-fi wireframe" : `Step ${active + 1} of ${slides.length} · Lo-fi wireframe`}

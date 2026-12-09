@@ -332,10 +332,9 @@ export function FinalFlowCarousel() {
                     color: CREAM,
                     fontFamily: SANS,
                     fontWeight: 600,
-                    fontSize: geo.phone ? 12 : 10.5,
+                    fontSize: geo.phone ? 12 : 11.5,
                     lineHeight: geo.phone ? "16px" : "14px",
-                    letterSpacing: geo.phone ? 0 : "1px",
-                    textTransform: geo.phone ? "none" : "uppercase",
+                    letterSpacing: 0,
                     padding: "3px 9px",
                     borderRadius: 999,
                   }}
@@ -411,10 +410,9 @@ export function FinalFlowCarousel() {
                     color: CREAM,
                     fontFamily: SANS,
                     fontWeight: 600,
-                    fontSize: geo.phone ? 12 : 10.5,
+                    fontSize: geo.phone ? 12 : 11.5,
                     lineHeight: geo.phone ? "16px" : "14px",
-                    letterSpacing: geo.phone ? 0 : "1px",
-                    textTransform: geo.phone ? "none" : "uppercase",
+                    letterSpacing: 0,
                     whiteSpace: "nowrap",
                     padding: "4px 10px",
                     borderRadius: 999,
@@ -437,7 +435,7 @@ export function FinalFlowCarousel() {
         {!geo.phone && (
           <p
             className="m-0"
-            style={{ fontFamily: SANS, fontWeight: 600, fontSize: 11, lineHeight: "16px", letterSpacing: "1.1px", textTransform: "uppercase", color: FOREST }}
+            style={{ fontFamily: SANS, fontWeight: 600, fontSize: 13, lineHeight: "18px", color: FOREST }}
           >
             {cur.section.person} · Screen {cur.indexInSection + 1} of {cur.section.screens.length}
           </p>
