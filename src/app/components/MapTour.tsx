@@ -12,8 +12,15 @@ export type Rect = { x: number; y: number; w: number; h: number };
 /** A pre-cut piece of the map at twice its size, used so a zoomed view is drawn from real pixels instead of an enlarged overview. */
 export type Crop = { src: string; rect: Rect };
 
+/**
+ * A highlight: one or more shapes (SVG path data in the map's units) cleared together as one. The clear area follows the
+ * combined shape, `pad` map units wider all round with rounded corners, so it can hug a pill, a slanted tag, or a
+ * whole region made of several pieces.
+ */
+export type Ring = { shapes: string[]; pad?: number };
+
 /** One stop of the tour: the camera centres on (cx, cy) with `w` map units across the frame, and the rings mark what to look at. */
-export type TourStep = { cx: number; cy: number; w: number; rings: Rect[]; hold?: number; crop?: Crop };
+export type TourStep = { cx: number; cy: number; w: number; rings: Ring[]; hold?: number; crop?: Crop };
 
 export type MapTourProps = {
   /** The map as a picture at (at least) its natural size. */
@@ -27,10 +34,10 @@ export type MapTourProps = {
   steps: TourStep[];
   /** Background of the frame; the same colour as the map's own edge so letterboxing is invisible. */
   bg?: string;
-  /** Give the frame this width / height instead of the map's own shape, so two maps side by side stand equally tall. */
-  frameAspect?: number;
-  /** The frame is never taller than this share of the window (only when `frameAspect` is not set). */
+  /** The frame is always the map's own shape, so no bars show around it. It is never taller than this share of the window. */
   maxVh?: number;
+  /** Width of the frame as a share of its column (centred), so two maps side by side can stand equally tall. */
+  widthShare?: number;
   /** The tour waits until this is true (used to play two maps one after the other). */
   ready?: boolean;
   /** Called when the tour reaches its last view. */
@@ -41,7 +48,6 @@ const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 // The moving layer is drawn larger than the frame and scaled down, so zooming in enlarges real pixels, not a small picture.
 const SUPERSAMPLE = 2;
 const VEIL = "rgba(11,13,15,0.76)";
-const RING = "#d9ceff";
 
 const pill: React.CSSProperties = {
   display: "inline-flex",
@@ -83,8 +89,8 @@ function viewFor(step: TourStep | null, W: number, H: number, aspect: number): R
 const covers = (outer: Rect, inner: Rect) =>
   outer.x <= inner.x + 1 && outer.y <= inner.y + 1 && outer.x + outer.w >= inner.x + inner.w - 1 && outer.y + outer.h >= inner.y + inner.h - 1;
 
-/** Darkens everything except the rings and outlines them. Drawn in map units over the sharp layer. */
-function Rings({ view, rings, veil, show }: { view: Rect; rings: Rect[]; veil: number; show: boolean }) {
+/** Darkens everything except the highlighted shapes, which stay at full brightness. No outline: the shape of the clear area is the highlight. Drawn in map units over the sharp layer. */
+function Rings({ view, rings, veil, show }: { view: Rect; rings: Ring[]; veil: number; show: boolean }) {
   const id = useId().replace(/:/g, "");
   return (
     <svg
@@ -95,29 +101,30 @@ function Rings({ view, rings, veil, show }: { view: Rect; rings: Rect[]; veil: n
       style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity: show ? 1 : 0, transition: show ? "opacity 520ms ease" : "opacity 160ms ease" }}
     >
       <defs>
-        <mask id={`m-${id}`} maskUnits="userSpaceOnUse" x={view.x} y={view.y} width={view.w} height={view.h}>
+        <mask id={`v-${id}`} maskUnits="userSpaceOnUse" x={view.x} y={view.y} width={view.w} height={view.h}>
           <rect x={view.x} y={view.y} width={view.w} height={view.h} fill="#fff" />
           {rings.map((r, i) => (
-            <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} rx={22} fill="#000" />
+            <g key={i}>
+              {r.shapes.map((d, j) => (
+                <path key={j} d={d} fill="#000" stroke="#000" strokeWidth={2 * (r.pad ?? 0)} strokeLinejoin="round" />
+              ))}
+            </g>
           ))}
         </mask>
       </defs>
-      <rect x={view.x} y={view.y} width={view.w} height={view.h} fill={VEIL} mask={`url(#m-${id})`} style={{ opacity: veil }} />
-      {rings.map((r, i) => (
-        <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} rx={22} fill="none" stroke={RING} strokeWidth={2.5} vectorEffect="non-scaling-stroke" />
-      ))}
+      <rect x={view.x} y={view.y} width={view.w} height={view.h} fill={VEIL} mask={`url(#v-${id})`} style={{ opacity: veil }} />
     </svg>
   );
 }
 
 /**
- * A map that tours itself. When it comes into view (and `ready`), the camera glides to each stop in `steps`, rings what
- * to look at, then pulls back with everything ringed. It plays once; Replay runs it again and the map can be opened larger.
+ * A map that tours itself. When it comes into view (and `ready`), the camera glides to each stop in `steps`, dims everything
+ * but what to look at, then pulls back with all of it highlighted. It plays once; Replay runs it again and the map can be opened larger.
  *
  * Built for smoothness: the camera is one CSS transform on one picture (compositor only, no layout), the picture is
  * decoded ahead of time, and once the camera stops the view is drawn again at the screen's own resolution and faded in.
  */
-export function MapTour({ src, svgSrc, alt, width: W, height: H, steps, bg = "#0b0d0f", frameAspect, maxVh = 0.82, ready = true, onDone }: MapTourProps) {
+export function MapTour({ src, svgSrc, alt, width: W, height: H, steps, bg = "#0b0d0f", maxVh, widthShare = 1, ready = true, onDone }: MapTourProps) {
   const reduced = useReducedMotion();
   const verb = useIsMobile() ? "Tap" : "Click";
   const winH = useStableVh();
@@ -134,17 +141,17 @@ export function MapTour({ src, svgSrc, alt, width: W, height: H, steps, bg = "#0
   useEffect(() => {
     const el = frameRef.current;
     if (!el) return;
-    const measure = () => setFrameW(el.clientWidth);
+    const measure = () => setFrameW(el.getBoundingClientRect().width - 2); // exact, not rounded, so side-by-side frames match to the pixel
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
-  // The frame: the map's own shape, or `frameAspect`, and never taller than the window unless the shape is fixed.
-  const mapH = (frameW * H) / W;
-  const frameH = frameAspect ? frameW / frameAspect : Math.max(320, Math.min(mapH, winH * maxVh));
-  const aspect = frameW / frameH;
+  // The frame is the map's own shape, so the whole map fills it and nothing else shows.
+  const frameH = (frameW * H) / W;
+  const aspect = W / H;
+  const maxWidth = maxVh ? (winH * maxVh * W) / H : undefined;
 
   // watch for the frame coming into view
   useEffect(() => {
@@ -239,7 +246,7 @@ export function MapTour({ src, svgSrc, alt, width: W, height: H, steps, bg = "#0
   const useCrop = crop && covers(crop.rect, view);
 
   return (
-    <figure className="m-0 w-full" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+    <figure className="m-0" style={{ display: "flex", flexDirection: "column", gap: 12, width: widthShare === 1 ? "100%" : `calc((100% - 2px) * ${widthShare} + 2px)`, maxWidth, marginInline: "auto" }}>
       <div
         ref={frameRef}
         role="img"
