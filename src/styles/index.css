@@ -649,6 +649,9 @@ body {
 }
 /* a line that is not on screen yet waits, invisible, at the start of its animation */
 .type-hold .type-char { animation-play-state: paused; }
+/* the page is loaded but not on screen yet (pre-loaded by the browser, or in a background tab): the intro waits, see index.html */
+html[data-waiting] .type-char,
+html[data-waiting] .flow-card-in { animation-play-state: paused; }
 
 /* The photo flow dealing in: each card grows up from a small shape on its baseline, the same move the letters make.
    Only the starting point is described, so the card ends exactly where the flow has put it. `scale` and `translate` are
