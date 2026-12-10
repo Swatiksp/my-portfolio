@@ -497,7 +497,7 @@ export function HaloCaseStudy() {
 
   return (
     <div className="min-h-screen" style={{ fontFamily: SANS, color: C.ink, background: "var(--page)" }}>
-      <EdgeGlyphs />
+      <EdgeGlyphs interactive />
       <SiteNav current="work" />
 
       <SectionFocusProvider>

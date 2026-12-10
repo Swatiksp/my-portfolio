@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { useNavigate } from "react-router";
 import logoMark from "@/assets/logo/logo.svg";
-import { useTheme } from "../lib/theme";
 import { RESUME_URL } from "../lib/links";
 
 const COND = "'Roboto Condensed', 'Roboto', sans-serif";
@@ -19,14 +18,13 @@ const DARK_TOKENS = {
 } as CSSProperties;
 
 /**
- * The navigation bar from the homepage (logo, DARK MODE, WORK, ABOUT, VIEW RESUME), for every other page. DARK MODE
- * flips the site-wide theme (see lib/theme). `current` underlines the section you are in. Colours come from the theme
+ * The navigation bar from the homepage (logo, WORK, ABOUT, VIEW RESUME), for every other page. There is no DARK MODE
+ * button for now (see lib/theme). `current` underlines the section you are in. Colours come from the theme
  * tokens in index.css, so the bar follows light / dark by itself. `dark` shows the bar dark whatever the site theme is
  * (SpecTrim dissolves its page to dark for the high-fidelity section and the bar goes with it).
  */
 export function SiteNav({ current, dark: darkOverride = false }: { current?: "work" | "about"; dark?: boolean }) {
   const navigate = useNavigate();
-  const { dark, toggle } = useTheme();
 
   const link = (active: boolean): CSSProperties => ({
     fontFamily: COND,
@@ -66,10 +64,6 @@ export function SiteNav({ current, dark: darkOverride = false }: { current?: "wo
         style={{ width: 44, height: 44, background: `url("${logoMark}") center / cover no-repeat`, borderRadius: 4 }}
       />
       <div className="site-nav-links flex items-center" style={{ gap: 40 }}>
-        <button type="button" onClick={toggle} aria-pressed={dark} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="site-nav-link hover:opacity-60 transition-opacity" style={link(false)}>
-          {dark ? "LIGHT" : "DARK"}
-          <span className="site-nav-long"> MODE</span>
-        </button>
         <button type="button" onClick={() => navigate("/#work")} className="site-nav-link hover:opacity-60 transition-opacity" style={link(current === "work")} aria-current={current === "work" ? "page" : undefined}>
           WORK
         </button>

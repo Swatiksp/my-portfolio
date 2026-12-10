@@ -9,7 +9,12 @@ export type Theme = "light" | "dark";
 
 const KEY = "swatik-theme";
 
+/** Dark mode is switched off for now: no nav bar offers it, and a "dark" choice saved earlier in a browser is ignored.
+ *  Set this to true, and put the DARK MODE button back in the three nav bars (Homepage, MobileHome, SiteNav), to bring it back. */
+const DARK_MODE_ENABLED = false;
+
 function read(): Theme {
+  if (!DARK_MODE_ENABLED) return "light";
   try {
     return localStorage.getItem(KEY) === "dark" ? "dark" : "light";
   } catch {

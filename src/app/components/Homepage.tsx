@@ -574,7 +574,7 @@ export function Homepage() {
 function DesktopHomepage() {
   const navigate = useNavigate();
   const [isGrid, setIsGrid] = useState(false);
-  const { dark: darkMode, toggle: toggleDark } = useTheme();
+  const { dark: darkMode } = useTheme();
   const [aboutHover, setAboutHover] = useState(false); // hovering the footer ABOUT ME button lights up ABOUT in the nav
   const [wolf, setWolf] = useState(false); // easter egg: hovering GOWOLFPACK swaps the glyph for a wolf
   const wolfRef = useRef<HTMLDivElement>(null);
@@ -709,15 +709,6 @@ function DesktopHomepage() {
             style={{ width: 44, height: 44, background: `url("${logoMark}") center / cover no-repeat`, borderRadius: 4 }}
           />
           <div className="flex items-center gap-[40px]">
-            <button
-              type="button"
-              onClick={toggleDark}
-              className="hover:opacity-60 transition-opacity"
-              style={navLinkStyle}
-              aria-pressed={darkMode}
-            >
-              {darkMode ? "LIGHT MODE" : "DARK MODE"}
-            </button>
             <a
               href="#work"
               onClick={(e) => {

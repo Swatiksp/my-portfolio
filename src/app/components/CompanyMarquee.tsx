@@ -13,7 +13,7 @@ const LOGOS = [
   { name: "Laboratory for Analytic Sciences", src: las },
 ];
 
-/** Auto-scrolling row of the places I've worked with. All logos share one height and are greyed to monochrome. */
+/** Auto-scrolling row of the places I've worked with. All logos share one height; they keep their own colours in light mode and are greyed in dark mode. */
 export const CompanyMarquee = memo(function CompanyMarquee({ dark }: { dark: boolean }) {
   const row = (hidden: boolean) =>
     LOGOS.map((l) => (

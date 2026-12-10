@@ -35,7 +35,7 @@ export function ProjectDetail() {
 
   return (
     <div className="min-h-screen" style={{ fontFamily: "'Archivo', sans-serif" }}>
-      <EdgeGlyphs />
+      <EdgeGlyphs interactive />
 
       {/* Navbar */}
       <nav
