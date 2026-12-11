@@ -80,7 +80,7 @@ const SCREENS: readonly Screen[] = [
 
 /**
  * Quiet walkthrough of the high-fidelity screens. One large screen plays on top, the rest are laid out below.
- * Hover or focus pauses it. Click the large screen to read it at full size.
+ * It keeps playing on hover. Click the large screen to read it at full size.
  */
 export function FinalConceptGallery() {
   const reduceMotion = useReducedMotion();
