@@ -13,19 +13,20 @@ export function typeDuration(text: string) {
 
 /**
  * Text that types in left to right. Each letter grows from a small, clipped shape on its baseline
- * (see `type-char` in index.css). `start` is the delay in ms before the first letter.
+ * (see `type-char` in index.css), and, with `blur`, each letter also sharpens out of a blur (used for titles only: a blur on every letter of body text would cost too much). `start` is the delay in ms before the first letter.
  */
-export const TypeIn = memo(function TypeIn({ text, start = 0 }: { text: string; start?: number }) {
+export const TypeIn = memo(function TypeIn({ text, start = 0, blur }: { text: string; start?: number; blur?: boolean }) {
   const reduced = useReducedMotion();
   if (reduced) return <>{text}</>;
   const step = stepFor(text);
+  const cls = blur ? "type-char type-blur" : "type-char";
   let i = 0;
   return (
     <span aria-label={text}>
       {text.split(" ").map((word, w, all) => (
         <span key={w} aria-hidden style={{ display: "inline-block", whiteSpace: "nowrap" }}>
           {Array.from(word).map((ch, c) => (
-            <span key={c} className="type-char" style={{ animationDelay: `${start + i++ * step}ms` }}>
+            <span key={c} className={cls} style={{ animationDelay: `${start + i++ * step}ms` }}>
               {ch}
             </span>
           ))}

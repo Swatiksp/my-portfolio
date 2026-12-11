@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import journeyBg from "@/assets/prism/journey-bg.webp";
 import journeyMapFull from "@/assets/prism/journey-map-full.webp";
+import journeyMapSvg from "@/assets/prism/journey-map.svg";
 import { MapViewer } from "./ExpandableImage";
 import { useIsMobile } from "../lib/useIsMobile";
+import { MapMagnifier } from "./MapMagnifier";
 
 /* ───────────── User journey map: scroll-driven scene ─────────────
    Figma: "The idea for journey map" (node 783:42034), five states.
@@ -114,11 +116,14 @@ function MobileJourney({ heading, mapAlt }: { heading: ReactNode; mapAlt: string
 
 /** Reduced motion: no pinning, just the full map on its backdrop. */
 function StaticJourney({ heading, mapAlt }: { heading: ReactNode; mapAlt: string }) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<HTMLImageElement>(null);
   return (
     <div className="flex flex-col gap-[20px] w-full">
       {heading}
       <div
-        className="w-full"
+        ref={stageRef}
+        className="w-full relative"
         style={{
           borderRadius: CARD_RADIUS,
           backgroundImage: `url(${journeyBg})`,
@@ -128,11 +133,13 @@ function StaticJourney({ heading, mapAlt }: { heading: ReactNode; mapAlt: string
         }}
       >
         <img decoding="async"
+          ref={mapRef}
           src={journeyMapFull}
           alt={mapAlt}
           className="block mx-auto"
           style={{ width: `${MAP_W_RATIO * 100}%`, height: "auto", borderRadius: 26, boxShadow: "0 2.14px 7.5px rgba(0,0,0,0.1)" }}
         />
+        <MapMagnifier src={journeyMapFull} detailSrc={journeyMapSvg} mapRef={mapRef} stageRef={stageRef} />
       </div>
     </div>
   );
@@ -146,6 +153,7 @@ function ScrubbedJourney({ heading, mapAlt }: { heading: ReactNode; mapAlt: stri
   const darkRef = useRef<HTMLDivElement>(null);
   const clipRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLImageElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   const [vh, setVh] = useState(() => (typeof window === "undefined" ? 900 : window.innerHeight));
   const [width, setWidth] = useState(1280);
@@ -220,7 +228,7 @@ function ScrubbedJourney({ heading, mapAlt }: { heading: ReactNode; mapAlt: stri
 
   return (
     <div ref={containerRef} className="relative w-full" style={{ height: stageH + total }}>
-      <div className="sticky w-full" style={{ top: stickyTop, height: stageH }}>
+      <div ref={stageRef} className="sticky w-full" style={{ top: stickyTop, height: stageH }}>
         <div ref={headingRef} className="absolute left-0 right-0 top-0 flex flex-col gap-[20px]" style={{ willChange: "transform, opacity" }}>
           {heading}
         </div>
@@ -264,9 +272,11 @@ function ScrubbedJourney({ heading, mapAlt }: { heading: ReactNode; mapAlt: stri
               boxShadow: "0 2.14px 7.5px rgba(0,0,0,0.1)",
               transform: `translate3d(-50%, ${MAP_START_TOP}px, 0)`,
               willChange: "transform",
+              pointerEvents: "auto", // the wrapper lets everything through; the map itself takes the pointer so the magnifier can follow it
             }}
           />
         </div>
+        <MapMagnifier src={journeyMapFull} detailSrc={journeyMapSvg} mapRef={mapRef} stageRef={stageRef} boundsRef={cardRef} />
       </div>
     </div>
   );

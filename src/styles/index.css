@@ -648,6 +648,14 @@ body {
   display: inline-block; transform-origin: 0 100%;
   animation: type-char 340ms cubic-bezier(.22, .9, .3, 1) both;
 }
+/* Short lines (titles) also sharpen out of a blur as each letter lands; the blur is gone (filter: none) when it settles. */
+@keyframes type-char-blur {
+  from { opacity: 0; filter: blur(8px); transform: translateY(0.3em) scale(0.6, 0.25); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+.type-char.type-blur { animation-name: type-char-blur; animation-duration: 520ms; }
+/* once a heading has finished typing, its letters stop animating altogether */
+.type-done .type-char { animation: none; }
 /* a line that is not on screen yet waits, invisible, at the start of its animation */
 .type-hold .type-char { animation-play-state: paused; }
 /* the page is loaded but not on screen yet (pre-loaded by the browser, or in a background tab): the intro waits, see index.html */
@@ -1035,3 +1043,96 @@ html[data-waiting] .flow-card-in { animation-play-state: paused; }
   .sdd-pop { transition: transform .18s ease; }
   .sdd-hit:hover .sdd-pop { transform: scale(1.04); }
 }
+
+/* Section bar: the active label's letters rise into place, one after another */
+@keyframes pbar-letter-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+.pbar-letter {
+  display: inline-block;
+  animation: pbar-letter-in 0.45s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 18ms);
+  /* the cursor wave (--w, 0 to 1, set from script) uses the separate translate and scale properties so it
+     stacks with the rise-in, and a hairline stroke in place of a heavier weight so nothing reflows */
+  translate: 0 calc(var(--w, 0) * -2.5px);
+  scale: calc(1 + var(--w, 0) * 0.14);
+  -webkit-text-stroke: calc(var(--w, 0) * 0.5px) currentColor;
+  transition: translate 0.14s ease-out, scale 0.14s ease-out, -webkit-text-stroke-width 0.14s ease-out;
+}
+.pbar-still { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pbar-letter { animation: none; translate: none; scale: none; -webkit-text-stroke: 0; }
+}
+
+/* Section bar: the glyph that rides the leading edge of the fill */
+.pbar-marker {
+  font-family: 'Yarndings 12', sans-serif;
+  font-size: 14px;
+  line-height: 14px;
+  width: 14px;
+  text-align: center;
+  /* centred on the fill's edge, and leaning a few pixels toward the cursor (--lx, --ly, each -1 to 1) */
+  translate: calc(-50% + var(--lx, 0) * 3px) calc(var(--ly, 0) * 3px);
+  transition: translate 0.18s ease-out;
+}
+
+/* Headings that sharpen into place word by word as they scroll into view (BlurReveal.tsx).
+   The hidden state only applies while the heading waits, and only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  .blur-word {
+    display: inline-block;
+    transition: opacity 0.8s cubic-bezier(0.22, 0.7, 0.2, 1), filter 0.8s cubic-bezier(0.22, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.22, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 55ms);
+  }
+  .blur-words:not([data-in]) .blur-word {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.35em);
+  }
+  .blur-words[data-in] .blur-word {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* Lite mode (see lib/fxGuard.ts): on a small or struggling device the typing stays, but the blur, the progress bar's
+   letter rise and its cursor wave are dropped, and headings show without their blur-in. */
+html[data-fx-lite] .type-char.type-blur { animation-name: type-char; animation-duration: 340ms; }
+html[data-fx-lite] .pbar-letter { animation: none; translate: none; scale: none; -webkit-text-stroke: 0; transition: none; }
+html[data-fx-lite] .blur-word { transition: none; filter: none; }
+
+/* Magnifying glass over the journey map (MapMagnifier.tsx). It only moves by transform, and only while the pointer is over the map. */
+.map-lens {
+  position: absolute; left: 0; top: 0; z-index: 30; pointer-events: none;
+  opacity: 0; scale: 0.72; transform-origin: 50% 50%;
+  transition: opacity 0.16s ease-out, scale 0.2s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.map-lens[data-on="1"] { opacity: 1; scale: 1; will-change: transform; }
+.map-lens-glass {
+  position: absolute; inset: 0; border-radius: 50%; overflow: hidden; isolation: isolate; background: #f5f5f2;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34), 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+.map-lens-content { position: absolute; inset: 0; }
+.map-lens-img { position: absolute; left: 0; top: 0; max-width: none; height: auto; display: block; will-change: transform; }
+/* the printed-paper look: a faint grain and a few fibres that travel with the picture, multiplied into what is under the glass (kept light and neutral, no colour cast) */
+.map-lens-paper { position: absolute; inset: 0; background-size: 192px 192px; mix-blend-mode: multiply; }
+.map-lens-tint { position: absolute; inset: 0; background: rgba(248, 248, 245, 0.4); mix-blend-mode: multiply; }
+.map-lens-shade {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle at 31% 25%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 34%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 60%, rgba(20, 20, 20, 0.09) 100%);
+}
+.map-lens-rim {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  box-shadow: inset 0 0 0 6px #1f3d2b, inset 0 0 0 7px rgba(255, 255, 255, 0.32), 0 0 0 1px rgba(0, 0, 0, 0.28);
+}
+.map-lens-handle {
+  position: absolute; width: 18px; height: 92px; border-radius: 9px; rotate: -45deg;
+  background: linear-gradient(90deg, #15291d, #2f5740 50%, #15291d);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+html[data-fx-lite] .map-lens-paper, html[data-fx-lite] .map-lens-tint { display: none; }
+@media (prefers-reduced-motion: reduce) { .map-lens { transition: none; } }

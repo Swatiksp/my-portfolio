@@ -1,4 +1,5 @@
 import { SiteFooter } from "../components/SiteFooter";
+import { BlurWords } from "../components/BlurReveal";
 import { SiteNav } from "../components/SiteNav";
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
@@ -112,12 +113,12 @@ const P = ({ children, style }: { children: ReactNode; style?: CSSProperties }) 
 const B = ({ children }: { children: ReactNode }) => <strong style={{ fontWeight: 700 }}>{children}</strong>;
 const H1 = ({ children, style }: { children: ReactNode; style?: CSSProperties }) => (
   <h2 className="m-0" style={{ ...T.heading1, ...style }}>
-    {revealText(children)}
+    <BlurWords>{children}</BlurWords>
   </h2>
 );
 const H2 = ({ children, style }: { children: ReactNode; style?: CSSProperties }) => (
   <h3 className="m-0" style={{ ...T.heading2, ...style }}>
-    {revealText(children)}
+    <BlurWords>{children}</BlurWords>
   </h3>
 );
 
@@ -399,7 +400,7 @@ function PrismProgressBar() {
 
   return (
     <SectionProgressBar
-      items={PROGRESS_SECTIONS.map((s) => ({ label: s.label, short: s.short, group: s.group }))}
+      items={PROGRESS_SECTIONS.map((s) => ({ label: s.label, short: s.short, group: s.group, focus: s.focus }))}
       activeIndex={active}
       onSelect={jumpTo}
       offsetTop={NAV_H}
@@ -469,7 +470,7 @@ export function PrismCaseStudy() {
                 maxWidth: 720,
               }}
             >
-              <TypeIn text="Prism" />
+              <TypeIn text="Prism" blur />
             </h1>
             <p className="m-0" style={{ fontFamily: "'Newsreader', 'Iowan Old Style', Georgia, serif", fontSize: "var(--fs-h3, 24px)", lineHeight: "var(--lh-h3, 30px)", color: "#fff", maxWidth: 720 }}>
               <TypeIn text="formerly" /> <em style={{ fontStyle: "italic" }}><TypeIn text="Infinite Canvas" /></em>

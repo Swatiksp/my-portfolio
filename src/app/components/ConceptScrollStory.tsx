@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { BlurWords } from "./BlurReveal";
 import { createPortal } from "react-dom";
 import { useViewportRange } from "../lib/useStableVh";
 import type { CSSProperties, ReactNode } from "react";
@@ -684,7 +685,7 @@ function StepCopy({ i, style }: { i: number; style?: CSSProperties }) {
         className="m-0"
         style={{ fontFamily: "'Newsreader', 'Iowan Old Style', Georgia, serif", fontWeight: 400, fontSize: "var(--fs-h2, 30px)", lineHeight: "var(--lh-h2, 36px)", letterSpacing: "-0.015em", color: "#fff", textWrap: "balance" }}
       >
-        {STEPS[i].title}
+        <BlurWords key={i}>{STEPS[i].title}</BlurWords>
       </h3>
       <p className="m-0" style={{ fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-lead, 18px)", lineHeight: "var(--lh-lead, 28px)", color: "rgba(255,255,255,0.78)", textWrap: "pretty" }}>
         {STEPS[i].body}

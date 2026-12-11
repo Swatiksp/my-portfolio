@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { BlurWords } from "./BlurReveal";
 import { useNavigate } from "react-router";
 import logoMark from "@/assets/logo/logo.svg";
 import { AboutCta } from "./AboutCta";
@@ -77,14 +78,14 @@ export function SiteFooter({ showAbout = true }: { showAbout?: boolean }) {
     >
       {showAbout && (
         <div className="flex items-center justify-between w-full" style={{ gap: 32, flexWrap: "wrap", paddingBottom: mobile ? 36 : 56, borderBottom: `1px solid ${LINE}`, flexDirection: mobile ? "column" : "row", alignItems: mobile ? "flex-start" : "center" }}>
-          <p style={{ ...bigHeading(mobile ? 28 : 44, mobile ? "34px" : "50px"), maxWidth: 640 }}>Want to know more about me?</p>
+          <p style={{ ...bigHeading(mobile ? 28 : 44, mobile ? "34px" : "50px"), maxWidth: 640 }}><BlurWords>Want to know more about me?</BlurWords></p>
           <AboutCta buttonStyle={button} dark={dark} glyphSize={mobile ? 22 : 24} onClick={goAbout} />
         </div>
       )}
 
       <div className="flex w-full" style={{ gap: mobile ? 40 : 48, flexWrap: "wrap", flexDirection: mobile ? "column" : "row", justifyContent: "space-between", alignItems: mobile ? "stretch" : "flex-end" }}>
         <div className="flex flex-col" style={{ gap: mobile ? 18 : 20, maxWidth: 640 }}>
-          <p style={bigHeading(mobile ? 40 : 52, mobile ? "44px" : "57.6px")}>Let’s work together.</p>
+          <p style={bigHeading(mobile ? 40 : 52, mobile ? "44px" : "57.6px")}><BlurWords>Let’s work together.</BlurWords></p>
           <div className="flex items-start">
             <a href={`mailto:${EMAIL}`} className="hover:opacity-85 transition-opacity" style={button}>
               {EMAIL.toUpperCase()}

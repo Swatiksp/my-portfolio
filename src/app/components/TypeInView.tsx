@@ -5,7 +5,7 @@ import { TypeIn } from "./TypeIn";
  * `TypeIn` that waits until the line is on screen before it starts typing, so text further down a page types in as you
  * reach it instead of finishing before anyone sees it. `start` is the delay in ms once it is in view.
  */
-export function TypeInView({ text, start = 0 }: { text: string; start?: number }) {
+export function TypeInView({ text, start = 0, blur }: { text: string; start?: number; blur?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [seen, setSeen] = useState(false);
 
@@ -31,7 +31,7 @@ export function TypeInView({ text, start = 0 }: { text: string; start?: number }
 
   return (
     <span ref={ref} className={seen ? undefined : "type-hold"}>
-      <TypeIn text={text} start={start} />
+      <TypeIn text={text} start={start} blur={blur} />
     </span>
   );
 }

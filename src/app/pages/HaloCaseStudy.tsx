@@ -1,4 +1,5 @@
 import { SiteFooter } from "../components/SiteFooter";
+import { BlurWords } from "../components/BlurReveal";
 import { SiteNav } from "../components/SiteNav";
 import { useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -85,7 +86,7 @@ const P = ({ children, style }: { children: ReactNode; style?: CSSProperties }) 
 const B = ({ children }: { children: ReactNode }) => <strong style={{ fontWeight: 700 }}>{children}</strong>;
 const H1 = ({ children, style }: { children: ReactNode; style?: CSSProperties }) => (
   <h2 className="m-0" style={{ ...T.heading1, ...style }}>
-    {revealText(children)}
+    <BlurWords>{children}</BlurWords>
   </h2>
 );
 
@@ -275,7 +276,7 @@ function HaloProgressBar() {
 
   return (
     <SectionProgressBar
-      items={PROGRESS_SECTIONS.map((s) => ({ label: s.label, short: s.short, group: s.group }))}
+      items={PROGRESS_SECTIONS.map((s) => ({ label: s.label, short: s.short, group: s.group, focus: s.focus }))}
       activeIndex={active}
       onSelect={jumpTo}
       offsetTop={NAV_H}
@@ -528,9 +529,9 @@ export function HaloCaseStudy() {
                     maxWidth: 720,
                   }}
                 >
-                  <TypeIn text="Halo" />
+                  <TypeIn text="Halo" blur />
                   <br />
-                  <TypeIn text="Conversations" />
+                  <TypeIn text="Conversations" blur />
                 </h1>
                 <p className="m-0" style={{ fontFamily: SANS, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 32px)", color: "#fff", maxWidth: 720 }}>
                   <TypeIn text={HERO_DESC} />
@@ -590,7 +591,7 @@ export function HaloCaseStudy() {
                 left={
                   <SceneCopy>
                     <H1>
-                      <LensDrift text="What were we trying to achieve?" />
+                      What were we trying to achieve?
                     </H1>
                     <p className="m-0" style={{ ...T.body, lineHeight: "var(--lh-body, 28px)" }}>
                       <LensDrift

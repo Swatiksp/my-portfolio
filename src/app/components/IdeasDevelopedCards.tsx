@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { BlurWords } from "./BlurReveal";
 
 /* ───────────── Ideas we developed: three cards ─────────────
    Each card is one idea: its name and a line about it on a pale top, a small white piece of the interface floating over
@@ -642,7 +643,7 @@ function IdeaCard({ col, i }: { col: (typeof COLS)[number]; i: number }) {
     >
       <div style={{ padding: `${Math.round(26 * k)}px ${PADX}px 0` }}>
         <h3 className="m-0" style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 26 * k, lineHeight: `${30 * k}px`, letterSpacing: "-0.01em", color: DEEP }}>
-          {col.title}
+          <BlurWords>{col.title}</BlurWords>
         </h3>
         <p className="m-0" style={{ marginTop: 8, fontFamily: SANS, fontWeight: 400, fontSize: 15 * k, lineHeight: `${21 * k}px`, color: "rgba(1,40,44,0.72)" }}>
           {col.note}

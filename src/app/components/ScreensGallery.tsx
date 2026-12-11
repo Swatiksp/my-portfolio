@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { BlurWords } from "./BlurReveal";
 import typed from "@/assets/spectrim/flow-01-spec-map.webp";
 import long1 from "@/assets/spectrim/long-01-spec-map.webp";
 import long3 from "@/assets/spectrim/long-03-requirements-groups.webp";
@@ -84,7 +85,7 @@ export function ScreensGallery() {
           className="m-0"
           style={{ fontFamily: "'Newsreader', 'Iowan Old Style', Georgia, serif", fontWeight: 400, fontSize: "var(--fs-h1, 42px)", lineHeight: "var(--lh-h1, 48px)", letterSpacing: "-0.02em", color: "#fff" }}
         >
-          The screens in the interface
+          <BlurWords>The screens in the interface</BlurWords>
         </h2>
         <p className="m-0" style={{ fontFamily: SANS, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 28px)", color: "rgba(255,255,255,0.78)", maxWidth: 720, textWrap: "pretty" }}>
           The interface accepts specifications in typed and long document formats.

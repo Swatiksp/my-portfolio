@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { BlurWords } from "./BlurReveal";
 import { PROGRESS_BAR_HEIGHT } from "./SectionProgressBar";
 import launch from "@/assets/halo/screens/v201.webp";
 import prepare from "@/assets/halo/screens/v200.webp";
@@ -283,7 +284,7 @@ export function HaloHifiStages() {
                           color: INK,
                         }}
                       >
-                        {step.title}
+                        <BlurWords>{step.title}</BlurWords>
                       </h2>
                     </div>
                     <div className="flex flex-col" style={{ gap: 16, ...body }}>

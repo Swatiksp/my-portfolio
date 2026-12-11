@@ -1,4 +1,5 @@
 import { useTheme } from "../lib/theme";
+import { BlurWords } from "./BlurReveal";
 import { RESUME_URL } from "../lib/links";
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router";
@@ -182,13 +183,13 @@ export function MobileHomepage() {
       <footer style={{ padding: "48px 24px 28px", borderTop: `1px solid ${line}`, display: "flex", flexDirection: "column", gap: 40 }}>
         <div id="about" className="flex flex-col items-start" style={{ gap: 14, paddingBottom: 36, borderBottom: `1px solid ${line}`, scrollMarginTop: 72 }}>
           <p className="m-0" style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 28, lineHeight: "34px", letterSpacing: "-0.02em", color: heading }}>
-            Want to know more about me?
+            <BlurWords>Want to know more about me?</BlurWords>
           </p>
           <span style={{ marginTop: 6 }}><AboutCta buttonStyle={button} dark={dark} glyphSize={22} onClick={() => navigate("/about")} /></span>
         </div>
         <div className="flex flex-col" style={{ gap: 18 }}>
           <p className="m-0" style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 40, lineHeight: "44px", letterSpacing: "-0.02em", color: heading }}>
-            Let’s work together.
+            <BlurWords>Let’s work together.</BlurWords>
           </p>
           <div className="flex items-start">
             <a href="mailto:spswatik@gmail.com" style={button}>

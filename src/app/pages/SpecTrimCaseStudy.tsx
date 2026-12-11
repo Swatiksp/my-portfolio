@@ -1,4 +1,5 @@
 import { SiteFooter } from "../components/SiteFooter";
+import { BlurWords } from "../components/BlurReveal";
 import { SiteNav } from "../components/SiteNav";
 import { useContext, useEffect, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
@@ -122,7 +123,7 @@ const MapBlock = ({ title, paragraphs, children, subgrid }: { title: string; par
   >
     <div className="flex flex-col items-center" style={{ gap: 12, maxWidth: 570 }}>
       <h3 className="m-0" style={{ fontFamily: "'Newsreader', 'Iowan Old Style', Georgia, serif", fontWeight: 400, fontSize: "var(--fs-h1, 34px)", lineHeight: "var(--lh-h1, 40px)", letterSpacing: "-0.02em", color: C.ink }}>
-        {revealText(title)}
+        <BlurWords>{title}</BlurWords>
       </h3>
       {paragraphs.map((t) => (
         <P key={t} style={{ lineHeight: "28px" }}>
@@ -200,12 +201,12 @@ function MethodRow({
 
 const H1 = ({ children, style }: { children: ReactNode; style?: CSSProperties }) => (
   <h2 className="m-0" style={{ ...T.heading1, ...style }}>
-    {revealText(children)}
+    <BlurWords>{children}</BlurWords>
   </h2>
 );
 const H2 = ({ children, style }: { children: ReactNode; style?: CSSProperties }) => (
   <h3 className="m-0" style={{ ...T.heading2, fontWeight: 700, ...style }}>
-    {revealText(children)}
+    <BlurWords>{children}</BlurWords>
   </h3>
 );
 
@@ -537,7 +538,7 @@ function SpecTrimProgressBar({ dark }: { dark: boolean }) {
 
   return (
     <SectionProgressBar
-      items={PROGRESS_SECTIONS.map((s) => ({ label: s.label, short: s.short, group: s.group }))}
+      items={PROGRESS_SECTIONS.map((s) => ({ label: s.label, short: s.short, group: s.group, focus: s.focus }))}
       activeIndex={active}
       onSelect={jumpTo}
       offsetTop={NAV_H}
@@ -615,7 +616,7 @@ export function SpecTrimCaseStudy() {
                     maxWidth: 720,
                   }}
                 >
-                  <TypeIn text="SpecTrim" />
+                  <TypeIn text="SpecTrim" blur />
                 </h1>
                 <p className="m-0" style={{ fontFamily: SANS, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 32px)", color: "#fff", maxWidth: 720 }}>
                   <TypeIn text={HERO_DESC} />
@@ -722,9 +723,7 @@ export function SpecTrimCaseStudy() {
               <ProblemLikeScene
                 left={
                   <SceneCopy>
-                    <H1>
-                      <LensDrift text="What I found" />
-                    </H1>
+                    <H1>What I found</H1>
                     <p className="m-0" style={{ ...T.body, lineHeight: "var(--lh-body, 28px)" }}>
                       <LensDrift text="Missing context, detected before code is generated." />
                     </p>
