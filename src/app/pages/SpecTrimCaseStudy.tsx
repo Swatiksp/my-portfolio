@@ -13,6 +13,9 @@ import { StepScrollScene } from "../components/StepScrollScene";
 import { EdgeGlyphs } from "../components/EdgeGlyphs";
 import { SectionProgressBar, PROGRESS_BAR_HEIGHT } from "../components/SectionProgressBar";
 import { SddLifecycleCompare } from "../components/SddLifecycleCompare";
+import { IDEA_COLOR } from "../components/SddDiagram";
+import type { IdeaId } from "../components/SddDiagram";
+import type { IdeaLink } from "../components/SddLifecycleCompare";
 import { ConceptScrollStory } from "../components/ConceptScrollStory";
 import { ScreensGallery } from "../components/ScreensGallery";
 import { PainClusters } from "../components/ResearchStory";
@@ -445,14 +448,16 @@ const TEST_STAGES: { stage: string; context: string; title: string; paragraphs: 
   },
 ];
 
-const IDEAS = [
+const IDEAS: { id: IdeaId; title: string; boldAt: number; chips: string[]; body: string }[] = [
   {
+    id: "compiler",
     title: "Context compiler",
     boldAt: 0.41, // handle has passed the Context Compiler box in the flowchart
     chips: ["Gaps", "Context", "Dependencies"],
     body: "It reads the spec against the repo’s **patterns**, **tech stack** and **dependencies**, finds what the spec leaves out, and drafts a suggested line for each **gap**.",
   },
   {
+    id: "gating",
     title: "Assumption gating",
     boldAt: 0.69, // handle has passed Approve Lines and Review Panel in the flowchart
     chips: ["Assumptions", "Approval", "Traceability"],
@@ -741,27 +746,50 @@ export function SpecTrimCaseStudy() {
 
             <Focus index={4} className="w-full">
               <SddLifecycleCompare>
-                {(t: number) => (
+                {(t: number, link: IdeaLink) => (
                 <>
                 <H1>What I developed</H1>
                 <div className="sdd-ideas grid w-full text-left max-md:grid-cols-1" style={{ gridTemplateColumns: "1fr 1fr", gap: 40 }}>
-                  {IDEAS.map((idea) => (
-                    <div key={idea.title} className="flex flex-col items-start" style={{ gap: 12 }}>
-                      <p className="m-0" style={{ fontFamily: SANS, fontWeight: 500, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 24px)", color: C.ink }}>
-                        <LensDrift text={idea.title} />
-                      </p>
-                      <div className="flex gap-[8px] items-start flex-wrap">
-                        {idea.chips.map((chip) => (
-                          <Chip key={chip} bold={t >= idea.boldAt}>
-                            {chip}
-                          </Chip>
-                        ))}
+                  {IDEAS.map((idea) => {
+                    const dim = link.focus !== null && link.focus !== idea.id;
+                    const on = link.focus === idea.id;
+                    return (
+                      <div
+                        key={idea.title}
+                        role="button"
+                        tabIndex={0}
+                        aria-pressed={on}
+                        aria-label={`${idea.title}: trace it in the flowchart`}
+                        className="flex flex-col items-start cursor-pointer"
+                        style={{ gap: 12, opacity: dim ? 0.45 : 1, transition: "opacity .2s", outline: "none" }}
+                        onPointerEnter={(e) => e.pointerType !== "touch" && link.hover(idea.id)}
+                        onPointerLeave={(e) => e.pointerType !== "touch" && link.hover(null)}
+                        onFocus={(e) => e.currentTarget.matches(":focus-visible") && link.hover(idea.id)}
+                        onBlur={() => link.hover(null)}
+                        onClick={() => link.toggle(idea.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            link.toggle(idea.id);
+                          }
+                        }}
+                      >
+                        <p className="m-0" style={{ fontFamily: SANS, fontWeight: 500, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 24px)", color: on ? IDEA_COLOR[idea.id] : C.ink, transition: "color .2s" }}>
+                          <LensDrift text={idea.title} />
+                        </p>
+                        <div className="flex gap-[8px] items-start flex-wrap">
+                          {idea.chips.map((chip) => (
+                            <Chip key={chip} bold={t >= idea.boldAt}>
+                              {chip}
+                            </Chip>
+                          ))}
+                        </div>
+                        <p className="m-0" style={{ ...T.intro, lineHeight: "var(--lh-body, 26px)" }}>
+                          <KeywordText text={idea.body} bold={t >= idea.boldAt} />
+                        </p>
                       </div>
-                      <p className="m-0" style={{ ...T.intro, lineHeight: "var(--lh-body, 26px)" }}>
-                        <KeywordText text={idea.body} bold={t >= idea.boldAt} />
-                      </p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
                 </>
                 )}

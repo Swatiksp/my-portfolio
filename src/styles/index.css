@@ -1017,7 +1017,7 @@ html[data-waiting] .flow-card-in { animation-play-state: paused; }
 }
 .ideas-panel {
   position: relative; width: 100%; box-sizing: border-box; padding: 0;
-  overflow: hidden; user-select: none; background: #fff; border-radius: 7px;
+  overflow: hidden; user-select: none; background: #fff; border-radius: 3px;
   box-shadow: 0 0 0 1px rgba(1, 40, 44, 0.06), 0 22px 40px -14px rgba(1, 40, 44, 0.5);
   transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 500ms ease;
 }
@@ -1025,4 +1025,13 @@ html[data-waiting] .flow-card-in { animation-play-state: paused; }
   .ideas-card:hover .ideas-panel { transform: translateY(-5px); box-shadow: 0 0 0 1px rgba(1, 40, 44, 0.06), 0 30px 46px -14px rgba(1, 40, 44, 0.55); }
   .ideas-card:hover .ideas-ribbon { transform: translate(-10px, -8px) rotate(-1.5deg); }
   .ideas-card:hover .ideas-glow { transform: scale(1.06); }
+}
+
+/* Spec-driven flow: steps that open a short explanation */
+.sdd-hit { cursor: pointer; outline: none; }
+.sdd-hit:focus-visible .sdd-pop { filter: drop-shadow(0 0 0 rgba(0,0,0,0)); }
+.sdd-pop { transform-box: fill-box; transform-origin: center; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sdd-pop { transition: transform .18s ease; }
+  .sdd-hit:hover .sdd-pop { transform: scale(1.04); }
 }

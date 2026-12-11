@@ -585,7 +585,7 @@ export function PrismCaseStudy() {
         {/* ── How the canvas works ── */}
         <Focus index={4} className="flex flex-col items-center w-full" style={{ gap: 20 }}>
           <div className="flex flex-col items-center text-center mleft" style={{ gap: 20 }}>
-            <H1 style={{ lineHeight: "var(--lh-h1, 34px)" }}>How the canvas works</H1>
+            <H1 style={{ lineHeight: "var(--lh-h1, 34px)" }}>Prefinal version</H1>
             <p className="m-0" style={{ ...T.body, lineHeight: "var(--lh-body, 28px)", maxWidth: 570 }}>
               <LensDrift text="Workflow sorting, alerts when a change hits another tier, multi-tier analysis, and a mind map of sources, policies, and annotations." />
             </p>
@@ -596,7 +596,7 @@ export function PrismCaseStudy() {
         {/* ── Outcomes ── */}
         <Focus as="section" index={5} className="flex flex-col items-center w-full mleft mleft-deep" style={{ gap: 40 }}>
           <div className="flex flex-col items-center text-center" style={{ gap: 20, maxWidth: 572 }}>
-            <H1>See it in use</H1>
+            <H1>Final version</H1>
             <P>Walkthroughs of the revised interface after the final critique.</P>
           </div>
           <OutcomeVideoCards />

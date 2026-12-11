@@ -335,10 +335,6 @@ export function FinalConceptGallery() {
       </div>
       )}
 
-      <p className="m-0" style={{ fontFamily: SANS, fontWeight: 400, fontSize: "var(--fs-sec, 13px)", lineHeight: "var(--lh-sec, 18px)", color: INK }}>
-        Shown as they were before the final feedback session. I’ve since revised the high-fidelity wire frames based on that feedback.
-      </p>
-
       {typeof document !== "undefined" &&
         createPortal(
           <AnimatePresence>

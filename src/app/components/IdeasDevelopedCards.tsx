@@ -165,7 +165,7 @@ function AppBar({ pressClass }: { pressClass?: string }) {
       <At x={10} y={4} w={84} h={10} className={pressClass} style={{ background: "#fff", borderRadius: 3 }}>
         <At x={6} y={3.5}><Bar w={50} h={3} color={GREEN} style={{ opacity: 0.7 }} /></At>
       </At>
-      <At x={196} y={4} style={{ display: "flex", gap: 6 }}>
+      <At x={PANEL_W - 10 - 42} y={4} style={{ display: "flex", gap: 6 }}>
         {[0, 1, 2].map((i) => (
           <span key={i} style={{ width: 10, height: 10, borderRadius: 5, background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.7)", boxSizing: "border-box" }} />
         ))}
@@ -662,7 +662,7 @@ function IdeaCard({ col, i }: { col: (typeof COLS)[number]; i: number }) {
           </defs>
           <path d={RIBBONS[i]} stroke={`url(#ideas-rib-${i})`} strokeWidth="38" strokeLinecap="round" fill="none" />
         </svg>
-        <div ref={panelRef} className="ideas-panel" aria-hidden style={{ height: PANEL_H * s, borderRadius: 7 * s }}>
+        <div ref={panelRef} className="ideas-panel" aria-hidden style={{ height: PANEL_H * s, borderRadius: 3 * s }}>
           <div style={{ position: "relative", width: PANEL_W, height: PANEL_H, transform: `scale(${s})`, transformOrigin: "0 0" }}>
             <AppBar pressClass={"press" in col ? col.press : undefined} />
             {col.art}

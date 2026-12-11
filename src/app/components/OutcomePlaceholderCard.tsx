@@ -228,7 +228,9 @@ function OutcomeVideoCard({
       ) : (
       <div
         className="relative w-full overflow-hidden"
-        style={{ aspectRatio: `${MEDIA_W} / ${MEDIA_H}`, borderRadius: 20 }}
+        // the frame is sized by what is inside it, so it hugs the recording at any width: backdrop padding 10 / 12,
+        // glass padding 10, and a picture box that has the shape of the recording without its black strips
+        style={{ padding: "10px 12px", borderRadius: 20 }}
       >
         <img decoding="async"
           src={cardBg}
@@ -246,25 +248,24 @@ function OutcomeVideoCard({
           }}
         />
 
-        {/* Glass frame — inset 12 / 10, white @ 50%, blur 24 (Figma) */}
+        {/* Glass frame: white @ 50%, blur 24 (Figma) */}
         <div
-          className="absolute"
+          className="relative"
           style={{
-            left: 12,
-            right: 12,
-            top: 10,
-            bottom: 10,
             padding: 10,
             borderRadius: 20,
             background: "var(--glass)",
             boxShadow: "0 16px 40px rgba(89,51,13,0.24)",
           }}
         >
-          <div className="relative w-full h-full overflow-hidden" style={{ borderRadius: 10 }}>
+          {/* The recording is 960 x 540 with 14px of black down each side. The box is the shape of the picture without
+              them, and the video is drawn a little wider than the box so the black falls outside it: no strips, and
+              nothing else cropped, at any width. */}
+          <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${VIDEO_W - 2 * BLACK_EDGE} / ${VIDEO_H}`, borderRadius: 10 }}>
             <video
               ref={videoRef}
               src={near ? src : undefined}
-              poster={src.replace("/final-outcomes/", "/final-outcomes/posters/").replace(/\.mp4$/, ".jpg")}
+              poster={poster}
               muted
               loop
               playsInline
@@ -275,8 +276,16 @@ function OutcomeVideoCard({
               }}
               disablePictureInPicture
               aria-label={title}
-              className="absolute inset-0 block"
-              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
+              className="absolute block"
+              style={{
+                top: 0,
+                left: `${(-BLACK_EDGE / (VIDEO_W - 2 * BLACK_EDGE)) * 100}%`,
+                width: `${(VIDEO_W / (VIDEO_W - 2 * BLACK_EDGE)) * 100}%`,
+                maxWidth: "none",
+                height: "100%",
+                objectFit: "cover",
+                background: "transparent",
+              }}
             />
           </div>
         </div>
