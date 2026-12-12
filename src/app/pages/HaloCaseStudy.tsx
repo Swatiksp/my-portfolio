@@ -208,7 +208,7 @@ const PERSONAS: Persona[] = [
     photo: alexPhoto,
     role: "Sales Executive",
     name: "Alex Johnson",
-    meta: "36 · New York City, USA · 10+ years in sales",
+    meta: "36, New York City, USA, 10+ years in sales",
     quote: "The right tools can transform how I connect with clients and close deals.",
     goals: [
       "Quickly create tailored presentations that resonate with potential clients.",
@@ -229,7 +229,7 @@ const PERSONAS: Persona[] = [
     photo: haliePhoto,
     role: "Client support",
     name: "Halie Sharma",
-    meta: "26 · Bangalore, India · 7+ years in client support",
+    meta: "26, Bangalore, India, 7+ years in client support",
     quote: "The right tools can transform how I connect with clients and close deals.",
     goals: [
       "Quickly resolve customer issues while maintaining a positive brand impression.",
@@ -657,7 +657,7 @@ export function HaloCaseStudy() {
               <div className="w-full flex justify-center">
                 <div className="w-full flex flex-col" style={{ maxWidth: SCENE_MAX, gap: 20 }}>
                   <SceneCopy>
-                    <H1>General task flow</H1>
+                    <H1>Proposed task flow</H1>
                     <p className="m-0" style={{ ...T.body, lineHeight: "var(--lh-body, 28px)", maxWidth: 570 }}>
                       <LensDrift text="Presentation of the general task flow created post iteration stages to ensure efficient navigation throughout the experience." />
                     </p>

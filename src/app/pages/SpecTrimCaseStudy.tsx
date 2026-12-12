@@ -467,30 +467,30 @@ const IDEAS: { id: IdeaId; title: string; boldAt: number; chips: string[]; body:
 ];
 
 const VERSION_1 = [
-  { src: v1a, label: "1 · Spec input" },
-  { src: v1b, label: "2 · Compiler result" },
-  { src: v1c, label: "3 · Review plan" },
-  { src: v1d, label: "4 · Assumption detail" },
-  { src: v1e, label: "7 · Node view" },
+  { src: v1a, label: "1. Spec input" },
+  { src: v1b, label: "2. Compiler result" },
+  { src: v1c, label: "3. Review plan" },
+  { src: v1d, label: "4. Assumption detail" },
+  { src: v1e, label: "7. Node view" },
 ];
 
 // The screens I made after the first user test: the spec map with a part opened beside it.
 const VERSION_2 = [
-  { src: v2a, label: "8 · Spec map" },
-  { src: v2b, label: "8b · Side open · Goals & Context" },
-  { src: v2c, label: "8c · Side open · Edge Cases" },
-  { src: v2d, label: "8d · Side open · Decisions & Assumptions" },
-  { src: v2e, label: "8e · Spec map, plan approved" },
+  { src: v2a, label: "8. Spec map" },
+  { src: v2b, label: "8b. Side open, Goals & Context" },
+  { src: v2c, label: "8c. Side open, Edge Cases" },
+  { src: v2d, label: "8d. Side open, Decisions & Assumptions" },
+  { src: v2e, label: "8e. Spec map, plan approved" },
 ];
 
 // The five screens from the first user test (Figma: "Screens used in 1st user test"). The last one is the spec map with the
 // export preview opened on top of it.
 const USER_TEST_SCREENS = [
-  { src: ut1, label: "01 · Enter the spec" },
-  { src: ut2, label: "02 · Spec map" },
-  { src: ut3, label: "03 · Part · Goals & Context" },
-  { src: ut4, label: "04 · Part · Acceptance Criteria & Verification" },
-  { src: ut5, label: "05 · Spec map, with the export to Copilot open" },
+  { src: ut1, label: "01. Enter the spec" },
+  { src: ut2, label: "02. Spec map" },
+  { src: ut3, label: "03. Part, Goals & Context" },
+  { src: ut4, label: "04. Part, Acceptance Criteria & Verification" },
+  { src: ut5, label: "05. Spec map, with the export to Copilot open" },
 ];
 
 // Photos from the final symposium, in the order they show. Photo 7 is left out.

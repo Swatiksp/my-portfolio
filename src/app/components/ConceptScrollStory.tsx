@@ -488,15 +488,15 @@ const BANDS: { title: string; count: ReactNode; hint: string; tiles: Tile[] }[] 
     title: "Higher priority",
     count: (
       <>
-        4 items · <span style={{ color: "#ee8981" }}>2 need you</span>
+        4 items, <span style={{ color: "#ee8981" }}>2 need you</span>
       </>
     ),
     hint: "These are what you see upfront",
     tiles: [
-      { kind: "gap", label: "Gap · R-01", title: "How fast should sign-in feel?", tag: "Gap" },
+      { kind: "gap", label: "Gap, R-01", title: "How fast should sign-in feel?", tag: "Gap" },
       { kind: "ok", sentence: 2, title: "Sign in screen shows one button" },
       { kind: "ok", sentence: 3, title: "Tapping it opens the company login page" },
-      { kind: "gap", label: "✦ C · R-02", title: "Give up on the login page after 30 seconds", tag: "Needs you" },
+      { kind: "gap", label: "✦ C, R-02", title: "Give up on the login page after 30 seconds", tag: "Needs you" },
     ],
   },
   {
@@ -540,7 +540,7 @@ function TileView({ tile, resolved = false, press = 0 }: { tile: Tile; resolved?
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         {tile.kind === "gap" && resolved ? (
-          <span style={{ fontSize: 11, lineHeight: "14px" }}>Your answer · R-01</span>
+          <span style={{ fontSize: 11, lineHeight: "14px" }}>Your answer, R-01</span>
         ) : gap && tile.kind === "gap" ? (
           <span style={{ fontSize: 11, lineHeight: "14px" }}>{tile.label}</span>
         ) : (
@@ -596,7 +596,7 @@ function RequirementsScene({ q, resolve = 0, press = 0 }: { q: number; resolve?:
             <span style={{ fontSize: 12, lineHeight: "17px", color: "#c9cdd4" }}>
               {band.title === "Higher priority" && resolve > 0.5 ? (
                 <>
-                  4 items · <span style={{ color: "#ee8981" }}>1 needs you</span>
+                  4 items, <span style={{ color: "#ee8981" }}>1 needs you</span>
                 </>
               ) : (
                 band.count

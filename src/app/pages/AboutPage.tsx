@@ -3,17 +3,10 @@ import { SiteNav } from "../components/SiteNav";
 import type { CSSProperties } from "react";
 import { useEffect } from "react";
 import { motion } from "motion/react";
-import accenture from "@/assets/companies/accenture.webp";
-import microsoft from "@/assets/companies/microsoft.webp";
-import avanade from "@/assets/companies/avanade.svg";
-import las from "@/assets/companies/las.png";
-import museum from "@/assets/companies/museum-of-life-and-science.png";
-import bathAndBodyWorks from "@/assets/companies/bath-and-body-works.png";
-import usSteel from "@/assets/companies/us-steel.png";
 import { CoverFlow } from "../components/CoverFlow";
-import { useTheme } from "../lib/theme";
 import { LINKEDIN_URL, RESUME_URL } from "../lib/links";
 import { TypeInView } from "../components/TypeInView";
+import { WorkStory } from "../components/WorkStory";
 import { typeDuration } from "../components/TypeIn";
 import type { FlowItem } from "../components/CoverFlow";
 
@@ -22,7 +15,6 @@ const FOREST = "var(--btn-bg)";
 const CREAM = "var(--btn-fg)";
 const INK = "var(--ink)";
 const MUTED = "var(--ink-55)";
-const LINE = "var(--rule-14)";
 const SERIF = "'Newsreader', 'Iowan Old Style', Georgia, serif";
 const SANS = "'Roboto', sans-serif";
 const COND = "'Roboto Condensed', 'Roboto', sans-serif";
@@ -45,38 +37,6 @@ const PHOTOS: FlowItem[] = Object.keys(PHOTO_FILES)
 
 const BIO =
   "I’m a UX designer who likes making complicated things feel obvious. For two years at Accenture I designed for Microsoft’s business group at XD Studio, and I’m now doing my Master of Graphic and Experience Design at NC State, where my work leans into AI tools and health data. I care most about the moment someone stops reading the interface and starts getting on with their task.";
-
-type Job = { id: string; tab: string; role: string; where: string; also?: string; when: string; text?: string };
-
-const INDUSTRY: Job[] = [
-  { id: "pin365", tab: "Pin 365", role: "Designer", where: "Pin 365", when: "Dates to come" },
-  { id: "creative-guns", tab: "Creative Guns", role: "Designer", where: "Creative Guns", when: "Dates to come" },
-  { id: "kuwaka", tab: "Kuwaka Tech", role: "Designer", where: "Kuwaka Tech", when: "Dates to come" },
-  {
-    id: "accenture",
-    tab: "Accenture",
-    role: "UX Designer",
-    where: "Accenture, XD Studio",
-    also: "Microsoft Business Group",
-    when: "2023 – 2025",
-    text: "Designed enterprise product and sales-enablement experiences for Microsoft’s business group, working in a studio of designers, researchers and engineers.",
-  },
-];
-const JOBS = INDUSTRY;
-// highlighted, not selectable: the two places I have worked the longest
-const ACCENTURE = INDUSTRY.find((j) => j.id === "accenture")!;
-const LONGEST = ["Accenture", "NC State"];
-
-type Brand = { name: string; src?: string; h?: number };
-const BRANDS: Brand[] = [
-  { name: "Accenture", src: accenture },
-  { name: "Microsoft", src: microsoft },
-  { name: "Avanade", src: avanade },
-  { name: "Museum of Life and Science", src: museum, h: 52 }, // stacked, so it needs more height to read
-  { name: "Laboratory for Analytic Sciences", src: las },
-  { name: "Bath & Body Works", src: bathAndBodyWorks, h: 15 }, // a long, thin wordmark, so it is set smaller
-  { name: "U.S. Steel", src: usSteel, h: 38 },
-];
 
 /* ------------------------------ styles ------------------------------ */
 
@@ -157,69 +117,6 @@ function CornerGlyphs() {
   );
 }
 
-function WorkExperience() {
-  // the tabs are labels, not controls: the panel under them always tells the Accenture story
-  const job = ACCENTURE;
-  return (
-    <section className="flex flex-col items-center w-full" style={{ gap: 20 }} aria-labelledby="work-exp">
-      <h2 id="work-exp" style={heading}>
-        <TypeInView text="Work Experience" />
-      </h2>
-      <div className="flex flex-col w-full" style={{ gap: 7.338, maxWidth: 687 }}>
-        <div className="flex flex-wrap items-start justify-start" style={{ gap: 7.338 }}>
-          {INDUSTRY.filter((j) => !LONGEST.includes(j.tab)).map((j) => (
-            <span key={j.id} className="about-tab about-tab-small">
-              {j.tab}
-            </span>
-          ))}
-          <span className="about-pill">Accenture</span>
-        </div>
-        <div className="flex flex-wrap items-start justify-end" style={{ gap: 7.338 }}>
-          <span className="about-pill">NC State</span>
-        </div>
-      </div>
-      <div className="w-full" style={{ padding: "19px 0" }}>
-        <div className="flex flex-col items-center text-center" style={{ gap: 6 }}>
-          <p className="m-0" style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 19, lineHeight: "26px", color: INK }}>
-            <TypeInView text={job.role} />
-          </p>
-          <p className="m-0" style={{ fontFamily: SANS, fontSize: "var(--fs-sec, 14px)", lineHeight: "var(--lh-sec, 21px)", color: MUTED }}>
-            <strong style={{ fontWeight: 700 }}>
-              <TypeInView text={job.where} start={120} />
-            </strong>
-            <TypeInView text={`${job.also ? ` · ${job.also}` : ""} · ${job.when}`} start={120 + typeDuration(job.where) - 340} />
-          </p>
-          <p className="m-0" style={{ ...body, color: job.text ? INK : MUTED }}>
-            <TypeInView text={job.text ?? "A few lines on what I worked on here will go in this space."} start={420} />
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Brands() {
-  const { dark } = useTheme();
-  return (
-    <section className="flex flex-col items-center" style={{ gap: 20 }} aria-labelledby="brands">
-      <h2 id="brands" style={heading}>
-        <TypeInView text="Companies I’ve worked for in the past 3 years" />
-      </h2>
-      <ul className="flex flex-wrap justify-center m-0 p-0 list-none" style={{ gap: "22px 36px", maxWidth: 600 }}>
-        {BRANDS.map((b) => (
-          <li key={b.name} className="flex items-center justify-center" style={{ minHeight: 40, minWidth: 96 }}>
-            {b.src ? (
-              <img decoding="async" src={b.src} alt={b.name} draggable={false} className={`company-logo${dark ? " company-logo-dark" : ""}`} style={{ height: b.h ?? 34 }} />
-            ) : (
-              <span style={{ fontFamily: SANS, fontWeight: 600, fontSize: "var(--fs-sec, 15px)", color: MUTED, whiteSpace: "nowrap" }}>{b.name}</span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 /* ------------------------------ page ------------------------------ */
 
 export function AboutPage() {
@@ -260,8 +157,7 @@ export function AboutPage() {
         <div className="about-column mx-auto w-full flex flex-col" style={{ maxWidth: 702, gap: 80 }}>
           <p className="about-bio" style={{ ...body, fontSize: "var(--fs-lead, 20px)", lineHeight: "var(--lh-lead, 32px)", textAlign: "center" }}><TypeInView text={BIO} start={typeDuration("Hey there!") - 100} />
           </p>
-          <WorkExperience />
-          <Brands />
+          <WorkStory />
           <section className="flex flex-col items-center" style={{ gap: 20 }} aria-labelledby="connect">
             <h2 id="connect" style={heading}>
               <TypeInView text="Let’s Connect!" />

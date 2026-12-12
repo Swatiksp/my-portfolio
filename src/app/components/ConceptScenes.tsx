@@ -85,7 +85,7 @@ export function GapDialog({ q }: { q: number }) {
             transition: "all 250ms ease",
           }}
         >
-          {done > 0.5 ? "ANSWERED · ADDED TO SPEC" : "GAP · DOES NOT BLOCK EXPORT"}
+          {done > 0.5 ? "ANSWERED, ADDED TO SPEC" : "GAP, DOES NOT BLOCK EXPORT"}
         </span>
         <span
           style={{
@@ -352,10 +352,10 @@ export function KeyScene({ q }: { q: number }) {
 /* ------------------------------------------------------------------ */
 
 const DONE_ROWS = [
-  { id: "D-01", title: "Keep sessions for 12 hours", meta: "D-01 · Decisions", tag: "Approved", ai: true },
-  { id: "D-02", title: "Add a column to the shared user table in api-core", meta: "D-02 · Decisions", tag: "Approved", ai: true },
-  { id: "R-02", title: "Give up on the login page after 30 seconds", meta: "R-02 · Requirements", tag: "Approved", ai: true },
-  { id: "R-01", title: "How fast should sign-in feel?", meta: "R-01 · Requirements", tag: "Answered", ai: false },
+  { id: "D-01", title: "Keep sessions for 12 hours", meta: "D-01, Decisions", tag: "Approved", ai: true },
+  { id: "D-02", title: "Add a column to the shared user table in api-core", meta: "D-02, Decisions", tag: "Approved", ai: true },
+  { id: "R-02", title: "Give up on the login page after 30 seconds", meta: "R-02, Requirements", tag: "Approved", ai: true },
+  { id: "R-01", title: "How fast should sign-in feel?", meta: "R-01, Requirements", tag: "Answered", ai: false },
 ];
 
 export function ReviewListScene({ q }: { q: number }) {
@@ -461,9 +461,9 @@ export function ReviewListScene({ q }: { q: number }) {
 
       <div style={{ display: "flex", gap: 2, padding: 4, background: "#0c0d0f", border: "1px solid #2b2e33", borderRadius: 10 }}>
         {[
-          ["Needs you · 0", true],
-          ["Review later · 6", false],
-          ["Decided by rule · 5", false],
+          ["Needs you, 0", true],
+          ["Review later, 6", false],
+          ["Decided by rule, 5", false],
         ].map(([t, on]) => (
           <span
             key={t as string}
@@ -486,7 +486,7 @@ export function ReviewListScene({ q }: { q: number }) {
 
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <span style={{ fontFamily: PLEX_MONO, fontWeight: 500, fontSize: 11, letterSpacing: "0.66px", color: "#9096a0" }}>
-          DONE · 4
+          DONE, 4
         </span>
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
           {DONE_ROWS.map((r, i) => {
@@ -689,9 +689,9 @@ export function ExportScene({ q }: { q: number }) {
       Created: <u>Issue #482 created</u>
     </>,
     <>
-      Created: <u>RT-482 · Add sign-in to the Repair Tracker mobile app</u>
+      Created: <u>RT-482, Add sign-in to the Repair Tracker mobile app</u>
     </>,
-    <>Saved: SpecTrim · Repair Tracker sign-in.pdf</>,
+    <>Saved: SpecTrim, Repair Tracker sign-in.pdf</>,
   ];
 
   return (
@@ -836,7 +836,7 @@ export function ExportScene({ q }: { q: number }) {
       {/* 3 PDF: file name, what to include, page size, and a page preview */}
       <div style={{ position: "absolute", inset: 0, opacity: wC, visibility: wC <= 0.001 ? "hidden" : "visible" }}>
         <Field label="File name" style={{ left: 25, top: 258, width: 420 }}>
-          <div style={input}>SpecTrim · Repair Tracker sign-in.pdf</div>
+          <div style={input}>SpecTrim, Repair Tracker sign-in.pdf</div>
         </Field>
         <Field label="Include" style={{ left: 25, top: 338 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, fontSize: 14 }}>
@@ -859,10 +859,10 @@ export function ExportScene({ q }: { q: number }) {
             <span style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: muted }}>Letter</span>
           </div>
         </Field>
-        <Field label="Preview · page 1 of 2" style={{ left: 537, top: 258 }}>
+        <Field label="Preview, page 1 of 2" style={{ left: 537, top: 258 }}>
           <div style={{ boxSizing: "border-box", width: 400, height: 515, background: "#fff", color: "#16181c", padding: "30px 30px" }}>
             <div style={{ fontWeight: 600, fontSize: 18, lineHeight: "25px" }}>Add sign-in to the Repair Tracker mobile app</div>
-            <div style={{ marginTop: 10, fontSize: 9, color: "#6b7078" }}>SpecTrim · Nov 15, 2026 · 5 items approved</div>
+            <div style={{ marginTop: 10, fontSize: 9, color: "#6b7078" }}>SpecTrim, Nov 15, 2026, 5 items approved</div>
             <div style={{ marginTop: 22, fontSize: 8, fontWeight: 700, letterSpacing: "0.5px" }}>SPEC</div>
             {[1, 1, 1, 0.55].map((wd, i) => (
               <div key={i} style={{ height: 4, width: `${wd * 100}%`, background: "#dcdde0", borderRadius: 2, marginTop: 8 }} />

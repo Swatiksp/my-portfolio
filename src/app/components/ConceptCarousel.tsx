@@ -205,7 +205,7 @@ function VersionStage({ slides, onComplete, geo }: { slides: readonly Slide[]; o
                 : { fontFamily: SANS, fontWeight: 600, fontSize: "var(--fs-sec, 13px)", lineHeight: "var(--lh-sec, 20px)", color: FOREST }
             }
           >
-            {geo.phone ? "Lo-fi wireframe" : `Step ${active + 1} of ${slides.length} · Lo-fi wireframe`}
+            {geo.phone ? "Lo-fi wireframe" : `Step ${active + 1} of ${slides.length}, Lo-fi wireframe`}
           </p>
           <p className="m-0" style={{ fontFamily: SANS, fontWeight: 500, fontSize: "var(--fs-body, 18px)", lineHeight: "var(--lh-body, 26px)", color: INK }}>
             {slides[active].title}

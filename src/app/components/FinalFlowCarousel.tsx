@@ -437,7 +437,7 @@ export function FinalFlowCarousel() {
             className="m-0"
             style={{ fontFamily: SANS, fontWeight: 600, fontSize: 13, lineHeight: "18px", color: FOREST }}
           >
-            {cur.section.person} · Screen {cur.indexInSection + 1} of {cur.section.screens.length}
+            {cur.section.person}, Screen {cur.indexInSection + 1} of {cur.section.screens.length}
           </p>
         )}
         <p className="m-0" style={{ fontFamily: SANS, fontWeight: 500, fontSize: "var(--fs-lead, 18px)", lineHeight: "var(--lh-lead, 28px)", color: INK }}>

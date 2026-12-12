@@ -900,14 +900,6 @@ html[data-waiting] .flow-card-in { animation-play-state: paused; }
 .about-glyph-scatter { position: absolute; }
 .about-title { position: absolute; z-index: 2; left: 50%; top: calc(var(--top) + var(--g) * 4.4 - 138px); transform: translateX(-50%); white-space: nowrap; margin: 0; } /* 58px above the photo flow: its height and a gap */
 .about-top-flow { position: relative; z-index: 1; margin: calc(var(--g) * 4.4 - 80px) auto 0; width: min(calc(var(--g) * 26), 100%); height: calc(var(--g) * 8); }
-.about-tab {
-  font-family: 'Roboto', sans-serif; font-weight: 700; white-space: nowrap;
-  background: transparent; color: var(--ink); border: 0.917px solid var(--ink-22); cursor: default; user-select: none;
-}
-/* Pin 365, Creative Guns, Kuwaka Tech: small outlined pills */
-.about-tab-small { font-size: 9.172px; line-height: 18.344px; padding: 4.586px 18.344px; border-radius: 18.344px; }
-/* Accenture and NC State: where I have worked the longest. Highlighted, not buttons, and the same width. */
-.about-pill { display: inline-flex; align-items: center; justify-content: center; width: 210.756px; box-sizing: border-box; font-family: 'Roboto', sans-serif; font-weight: 700; font-size: 13.758px; line-height: 18.344px; padding: 9.172px 18.344px; border-radius: 18.344px; background: var(--btn-bg); color: var(--btn-fg); cursor: default; user-select: none; }
 @media (max-width: 767px) {
   .about-main { padding: 72px 16px 96px !important; gap: 64px !important; }
   .about-column { gap: 64px !important; }
@@ -942,9 +934,6 @@ html[data-waiting] .flow-card-in { animation-play-state: paused; }
   .method-row-inverted .method-row-label { padding: 0 !important; }
   .method-row-text { flex: none !important; width: 100% !important; line-height: var(--lh-body) !important; }
   .about-bio { font-size: var(--fs-lead) !important; line-height: var(--lh-lead) !important; }
-  /* the small tabs are too small to tap on a phone */
-  .about-tab-small { font-size: var(--fs-sec); line-height: var(--lh-sec); padding: 8px 16px; }
-  .about-pill { width: 160px; }
   .about-glyph:nth-child(n+6) { display: none; }
   .about-glyph-scatter { display: block !important; }
   .about-glyph-far { display: none !important; }
@@ -1130,3 +1119,122 @@ html[data-fx-lite] .blur-word { transition: none; filter: none; }
 }
 html[data-fx-lite] .map-lens-paper, html[data-fx-lite] .map-lens-tint { display: none; }
 @media (prefers-reduced-motion: reduce) { .map-lens { transition: none; } }
+
+/* About page work story (WorkStory.tsx) */
+/* things that rise into place as they scroll into view: fade, a small lift, a soft blur that clears */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    transition: opacity 0.7s cubic-bezier(0.22, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.22, 0.7, 0.2, 1), filter 0.7s cubic-bezier(0.22, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .rise:not([data-in]) { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  .rise[data-in] { opacity: 1; transform: none; filter: none; }
+  .swap-in { animation: swap-in 0.25s ease-out both; }
+}
+@keyframes swap-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+html[data-fx-lite] .rise { filter: none !important; transition-duration: 0.3s; }
+
+/* the rail: a track, a fill that grows with the scroll, a glyph riding the tip, and a dot per chapter */
+.tl { padding-left: 44px; --p: 0; --h: 0px; }
+.tl-track, .tl-fill { position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; border-radius: 1px; }
+.tl-track { background: var(--rule-14); }
+.tl-fill { background: var(--btn-bg); transform: scaleY(var(--p)); transform-origin: top; will-change: transform; }
+.tl-glyph {
+  position: absolute; left: 10px; top: 6px; width: 16px; margin-left: -8px; text-align: center;
+  font-family: 'Yarndings 12', sans-serif; font-size: 16px; line-height: 16px; color: var(--btn-bg);
+  translate: 0 calc(var(--p) * var(--h) - 8px); rotate: calc(var(--p) * 540deg); pointer-events: none;
+}
+.tl-era { position: relative; --lp: 0; }
+/* the eyebrow: black, with green filling it left to right as the line moves through the chapter */
+.tl-eyebrow { position: relative; align-self: flex-start; white-space: nowrap; }
+.tl-eyebrow-base { display: inline-block; }
+.tl-eyebrow-fill {
+  position: absolute; inset: 0; color: #2a6a45; pointer-events: none;
+  clip-path: inset(0 calc((1 - var(--lp)) * 100%) 0 0); transition: clip-path 0.12s linear;
+}
+html[data-theme="dark"] .tl-eyebrow-fill { color: #7ccf98; }
+.tl-node {
+  position: absolute; left: -41px; top: 4px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%;
+  background: var(--page, #fff); border: 2px solid var(--rule-14); transition: background 0.3s ease, border-color 0.3s ease;
+}
+.tl-era[data-on] .tl-node { background: var(--btn-bg); border-color: var(--btn-bg); }
+@media (prefers-reduced-motion: reduce) { .tl-fill { transform: none; } .tl-glyph { display: none; } .tl-eyebrow-fill { transition: none; } }
+
+/* NC State's role toggles: real controls, so they look like it */
+.role-tab {
+  font-family: 'Roboto', sans-serif; font-weight: 500; font-size: var(--fs-sec, 14px); line-height: 20px; padding: 7px 14px; border-radius: 999px;
+  color: var(--ink); background: transparent; border: 1px solid var(--ink-22); cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.role-tab:hover { border-color: var(--btn-bg); }
+.role-tab[aria-selected="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+.role-tab:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 2px; }
+
+/* Halo task flow tooltip: opens beside the step; its title types in out of a blur (TypeIn) and the text rises in after it,
+   the same way the page's sections load */
+.halo-tip {
+  position: absolute; z-index: 5; box-sizing: border-box; pointer-events: none;
+  padding: 14px 16px; border-radius: 14px; background: var(--page, #fff);
+  border: 1px solid rgba(var(--ink-rgb), 0.14); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  animation: halo-tip-in 0.18s ease-out both;
+}
+@keyframes halo-tip-in { from { opacity: 0; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
+.halo-tip-body { animation: halo-tip-rise 0.7s cubic-bezier(0.22, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes halo-tip-rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+html[data-fx-lite] .halo-tip-body { animation-name: halo-tip-fade; animation-duration: 0.3s; }
+@keyframes halo-tip-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .halo-tip, .halo-tip-body { animation: none; } }
+
+/* Halo task flow scenes (HaloFlowScenes.tsx): short loops on transform and opacity only, one 6s cycle each */
+.hs-a { transform-box: fill-box; transform-origin: center; }
+.hs-reveal, .hs-reveal-late, .hs-fill { transform-box: fill-box; }
+.hs-reveal { transform-origin: right; animation: hs-reveal 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.hs-reveal-late { transform-origin: right; animation: hs-reveal-late 6s ease-in-out infinite; }
+.hs-fill { transform-origin: left; animation: hs-fill 6s ease-in-out infinite; }
+.hs-blink { animation: hs-blink 1s steps(2, end) infinite; }
+.hs-pulse { animation: hs-pulse 2.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.hs-float { animation: hs-float 3.6s ease-in-out infinite; }
+.hs-pop { animation: hs-pop 6s cubic-bezier(0.22, 0.7, 0.2, 1) infinite; animation-delay: var(--d, 0s); }
+.hs-tick { animation: hs-tick 6s cubic-bezier(0.22, 0.7, 0.2, 1) infinite; animation-delay: var(--d, 0s); }
+.hs-hl4 { opacity: 0; animation: hs-hl4 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.hs-hl3 { opacity: 0; animation: hs-hl3 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.hs-win-a { opacity: 0; animation: hs-win-a 6s ease-in-out infinite; }
+.hs-win-b { opacity: 0; animation: hs-win-b 6s ease-in-out infinite; }
+.hs-win-no { opacity: 0; animation: hs-win-no 6s ease-in-out infinite; }
+.hs-win-yes { opacity: 0; animation: hs-win-yes 6s ease-in-out infinite; }
+.hs-xfa { animation: hs-xfa 6s ease-in-out infinite; }
+.hs-xfb { opacity: 0; animation: hs-xfb 6s ease-in-out infinite; }
+.hs-flash { animation: hs-flash 6s ease-in-out infinite; }
+.hs-cursor { transform: translate(0, 0); }
+.hs-cur-input { animation: hs-cur-input 6s ease-in-out infinite; }
+.hs-cur-sat { animation: hs-cur-sat 6s ease-in-out infinite; }
+@keyframes hs-reveal { 0% { transform: scaleX(1); } 45% { transform: scaleX(0); } 90% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+@keyframes hs-reveal-late { 0%, 38% { transform: scaleX(1); } 70% { transform: scaleX(0); } 90% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+@keyframes hs-fill { 0% { transform: scaleX(0); } 80%, 94% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes hs-blink { 50% { opacity: 0; } }
+@keyframes hs-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes hs-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes hs-pop { 0% { opacity: 0; transform: translateY(8px) scale(0.96); } 8%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes hs-tick { 0% { opacity: 0; transform: scale(0.4); } 6%, 88% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes hs-hl4 { 0% { opacity: 0; } 4%, 22% { opacity: 0.85; } 28%, 100% { opacity: 0; } }
+@keyframes hs-hl3 { 0% { opacity: 0; } 3%, 29% { opacity: 1; } 34%, 100% { opacity: 0; } }
+@keyframes hs-win-a { 0%, 16% { opacity: 0; } 22%, 38% { opacity: 1; } 44%, 100% { opacity: 0; } }
+@keyframes hs-win-b { 0%, 52% { opacity: 0; } 58%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes hs-win-no { 0%, 20% { opacity: 0; } 26%, 42% { opacity: 0.9; } 48%, 100% { opacity: 0; } }
+@keyframes hs-win-yes { 0%, 62% { opacity: 0; } 68%, 92% { opacity: 0.95; } 98%, 100% { opacity: 0; } }
+@keyframes hs-xfa { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes hs-xfb { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hs-flash { 0%, 44% { opacity: 1; } 50% { opacity: 0.2; } 58%, 100% { opacity: 1; } }
+@keyframes hs-cur-input { 0% { transform: translate(200px, 170px); } 18%, 38% { transform: translate(277px, 99px); } 56%, 90% { transform: translate(130px, 99px); } 100% { transform: translate(200px, 170px); } }
+@keyframes hs-cur-sat { 0% { transform: translate(120px, 190px); } 22%, 42% { transform: translate(212px, 170px); } 62%, 92% { transform: translate(270px, 170px); } 100% { transform: translate(120px, 190px); } }
+/* reduced motion, and lite mode: the scenes hold a still frame */
+@media (prefers-reduced-motion: reduce) {
+  .hs *, .hs { animation: none !important; }
+  .hs-reveal, .hs-reveal-late { transform: scaleX(0); }
+  .hs-cursor { display: none; }
+}
+html[data-fx-lite] .hs * { animation: none !important; }
+html[data-fx-lite] .hs-reveal, html[data-fx-lite] .hs-reveal-late { transform: scaleX(0); }
+html[data-fx-lite] .hs-cursor { display: none; }
+
+.halo-tip-scene { animation: halo-tip-fade 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .halo-tip-scene { animation: none; } }

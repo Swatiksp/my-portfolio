@@ -313,8 +313,8 @@ function Overlay({
             textShadow: "0 1px 6px rgba(0,0,0,0.5)",
           }}
         >
-          {active + 1} of {n} · {screens[active].label}
-          {phone ? " · swipe" : ""}
+          {active + 1} of {n}, {screens[active].label}
+          {phone ? ", swipe" : ""}
         </p>
 
         {/* for touch, where there is no hover to leave */}

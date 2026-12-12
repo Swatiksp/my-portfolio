@@ -1,5 +1,5 @@
 import { Children, isValidElement, useCallback, useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { TypeIn, typeDuration } from "./TypeIn";
 
 /* Headings that sharpen into place, word by word, left to right: each word starts soft, a little low and faded, and
@@ -121,5 +121,28 @@ function BlurWordsOnly({ children }: { children: ReactNode }) {
     <span ref={ref} className="blur-words">
       {toWords(children)}
     </span>
+  );
+}
+
+/** Anything that should rise into place (fade, a small lift, a soft blur that clears) once it scrolls into view.
+    Same shared observer as the headings, so it costs next to nothing. `index` staggers siblings. */
+export function RiseIn({
+  as: Comp = "div",
+  index = 0,
+  className,
+  style,
+  children,
+}: {
+  as?: "div" | "li" | "p" | "span";
+  index?: number;
+  className?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+}) {
+  const ref = useCallback((el: HTMLElement | null) => watch(el), []);
+  return (
+    <Comp ref={ref as never} className={`rise${className ? ` ${className}` : ""}`} style={{ ...style, ["--i" as string]: Math.min(index, 10) }}>
+      {children}
+    </Comp>
   );
 }

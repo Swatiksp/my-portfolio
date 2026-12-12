@@ -315,7 +315,7 @@ function EvidencePanel({ painPoint, compact = false }: { painPoint: PainPoint; c
                   }}
                 >
                   Marcus Interview {ex.interview}
-                  {ex.time ? ` · ${ex.time}` : ""}
+                  {ex.time ? `, ${ex.time}` : ""}
                 </figcaption>
               </motion.figure>
             ))}

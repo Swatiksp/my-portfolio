@@ -409,10 +409,10 @@ function QueueArt() {
     </At>
   );
   const reports: Report[] = [
-    { title: "Denial of Internet Service in Zendia", level: "Medium", status: "In progress", due: "Due Oct 1 · 4:00 pm", slot: 1, cls: Q.rowB },
-    { title: "Zendian Missile Launch Incident", level: "Low", status: "In progress", due: "Due Oct 15 · 11:00 am", slot: 2, cls: Q.rowC },
+    { title: "Denial of Internet Service in Zendia", level: "Medium", status: "In progress", due: "Due Oct 1, 4:00 pm", slot: 1, cls: Q.rowB },
+    { title: "Zendian Missile Launch Incident", level: "Low", status: "In progress", due: "Due Oct 15, 11:00 am", slot: 2, cls: Q.rowC },
     { title: "Operational Report for the Navy", level: "High", status: "Waiting review", due: "Due in 2 hours", urgent: true, slot: 0, cls: Q.rowA },
-    { title: "Status of Trade Negotiations", level: "Low", status: "Completed", due: "Due Nov 3 · 9:00 am", slot: 3 },
+    { title: "Status of Trade Negotiations", level: "Low", status: "Completed", due: "Due Nov 3, 9:00 am", slot: 3 },
   ];
   return (
     <At x={10} y={26} w={252} h={206} style={{ overflow: "hidden" }}>
@@ -546,7 +546,7 @@ function PolicyArt() {
         {/* the policies that match the picked tags */}
         <At x={12} y={80} w={232} h={118} className={P.filtered}>
           <At x={0} y={0}><span style={text(8, 700)}>Filtered policies</span></At>
-          <At x={232 - 110} y={1}><span style={{ ...text(6.5, 400, MUTED), width: 110, textAlign: "right" }}>6 policies · 2 tags active</span></At>
+          <At x={232 - 110} y={1}><span style={{ ...text(6.5, 400, MUTED), width: 110, textAlign: "right" }}>6 policies, 2 tags active</span></At>
           <At x={0} y={14}><PolicyRow y={0} pages="7 pages" title="ICD 206: Sourcing Standards" added /></At>
           <At x={0} y={66}><PolicyRow y={0} pages="8 pages" title="ICD 203: Analytic Standards" /></At>
         </At>
